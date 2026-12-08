@@ -8,6 +8,23 @@ export interface ServerArchiveConfig {
   updatedAt: string;
 }
 
+export type DevAuthMode = 'env' | 'claimed' | 'unclaimed';
+
+export interface DevAuthStatusResponse {
+  mode: DevAuthMode;
+  configured: boolean;
+  authenticated: boolean;
+}
+
+export interface DevAuthActionResult {
+  ok: boolean;
+  token?: string;
+  mode?: DevAuthMode;
+  expiresAt?: number;
+  error?: string;
+  status?: number;
+}
+
 function normalizeCustomProjects(raw: unknown): ProjectItem[] {
   if (!Array.isArray(raw)) return [];
   return raw.filter(
@@ -65,21 +82,30 @@ export async function fetchServerArchiveConfig(): Promise<ServerArchiveConfig | 
 
 export async function pushServerArchiveConfig(
   drawings: DrawingOverridesMap,
-  customProjects: ProjectItem[]
-): Promise<{ ok: boolean; config?: ServerArchiveConfig }> {
+  customProjects: ProjectItem[],
+  authToken?: string | null
+): Promise<{ ok: boolean; unauthorized?: boolean; config?: ServerArchiveConfig }> {
   try {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    };
+    if (authToken) {
+      headers.Authorization = `Bearer ${authToken}`;
+    }
+
     const res = await fetch('/api/archive-config', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
+      headers,
       body: JSON.stringify({
         version: 2,
         drawings,
         customProjects,
       }),
     });
+    if (res.status === 401) {
+      return { ok: false, unauthorized: true };
+    }
     const contentType = res.headers.get('content-type') ?? '';
     if (!res.ok || !contentType.includes('application/json')) {
       return { ok: false };
@@ -97,4 +123,121 @@ export async function pushServerArchiveConfig(
   } catch {
     return { ok: false };
   }
+}
+
+export async function fetchDevAuthStatus(
+  authToken?: string | null
+): Promise<DevAuthStatusResponse | null> {
+  try {
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (authToken) {
+      headers.Authorization = `Bearer ${authToken}`;
+    }
+    const res = await fetch('/api/dev-auth/status', {
+      method: 'GET',
+      cache: 'no-store',
+      headers,
+    });
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return null;
+    }
+    const data = (await res.json()) as Partial<DevAuthStatusResponse>;
+    if (
+      data.mode !== 'env' &&
+      data.mode !== 'claimed' &&
+      data.mode !== 'unclaimed'
+    ) {
+      return null;
+    }
+    return {
+      mode: data.mode,
+      configured: Boolean(data.configured),
+      authenticated: Boolean(data.authenticated),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function postDevAuth(
+  endpoint: string,
+  payload: Record<string, string>,
+  authToken?: string | null
+): Promise<DevAuthActionResult> {
+  try {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    };
+    if (authToken) {
+      headers.Authorization = `Bearer ${authToken}`;
+    }
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+    });
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!contentType.includes('application/json')) {
+      return {
+        ok: false,
+        status: res.status,
+        error: 'Authentication server is unavailable.',
+      };
+    }
+
+    const data = (await res.json()) as Record<string, unknown>;
+    if (!res.ok) {
+      return {
+        ok: false,
+        status: res.status,
+        mode:
+          data.mode === 'env' || data.mode === 'claimed' || data.mode === 'unclaimed'
+            ? data.mode
+            : undefined,
+        error:
+          typeof data.error === 'string'
+            ? data.error
+            : 'Passcode verification failed.',
+      };
+    }
+
+    return {
+      ok: true,
+      status: res.status,
+      token: typeof data.token === 'string' ? data.token : undefined,
+      mode:
+        data.mode === 'env' || data.mode === 'claimed' || data.mode === 'unclaimed'
+          ? data.mode
+          : undefined,
+      expiresAt: typeof data.expiresAt === 'number' ? data.expiresAt : undefined,
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Network error while verifying passcode.',
+    };
+  }
+}
+
+export function setupDevPasscode(passcode: string): Promise<DevAuthActionResult> {
+  return postDevAuth('/api/dev-auth/setup', { passcode });
+}
+
+export function verifyDevPasscode(passcode: string): Promise<DevAuthActionResult> {
+  return postDevAuth('/api/dev-auth/verify', { passcode });
+}
+
+export function changeDevPasscode(
+  currentPasscode: string,
+  newPasscode: string,
+  authToken: string
+): Promise<DevAuthActionResult> {
+  return postDevAuth(
+    '/api/dev-auth/change',
+    { currentPasscode, newPasscode },
+    authToken
+  );
 }

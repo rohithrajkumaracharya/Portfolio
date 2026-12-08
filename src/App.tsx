@@ -4,6 +4,7 @@ import { ArchitecturalMarquee } from './components/ArchitecturalMarquee';
 import { ContactSection } from './components/ContactSection';
 import { CredentialsSection } from './components/CredentialsSection';
 import { DevDrawingPanel } from './components/DevDrawingPanel';
+import { DevPasscodeModal } from './components/DevPasscodeModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -13,6 +14,8 @@ import { ProjectModal } from './components/ProjectModal';
 import { WorksSection } from './components/WorksSection';
 import { ProjectCategory, ProjectItem, PROJECTS } from './data/projects';
 import {
+  DevAuthMode,
+  fetchDevAuthStatus,
   fetchServerArchiveConfig,
   pushServerArchiveConfig,
 } from './utils/archiveSync';
@@ -30,6 +33,9 @@ export default function App() {
   const [prefillBrief, setPrefillBrief] = useState<{ text: string; key: number } | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [devPanelOpen, setDevPanelOpen] = useState(false);
+  const [passcodeModalOpen, setPasscodeModalOpen] = useState(false);
+  const [devToken, setDevToken] = useState<string | null>(null);
+  const [devAuthMode, setDevAuthMode] = useState<DevAuthMode | null>(null);
   const [showIntro, setShowIntro] = useState(true);
   const [drawingOverrides, setDrawingOverrides] = useState<DrawingOverridesMap>(() =>
     loadDrawingOverrides()
@@ -85,12 +91,6 @@ export default function App() {
         setCustomProjects(serverConfig.customProjects);
         saveDrawingOverrides(serverConfig.drawings);
         saveCustomProjects(serverConfig.customProjects);
-      } else {
-        const localDrawings = loadDrawingOverrides();
-        const localProjects = loadCustomProjects();
-        if (Object.keys(localDrawings).length > 0 || localProjects.length > 0) {
-          await pushServerArchiveConfig(localDrawings, localProjects);
-        }
       }
     })();
 
@@ -99,16 +99,45 @@ export default function App() {
     };
   }, []);
 
+  const openDevPanelOrPrompt = useCallback(() => {
+    if (!devToken) {
+      setPasscodeModalOpen(true);
+      return;
+    }
+
+    setDevPanelOpen(true);
+    void (async () => {
+      const status = await fetchDevAuthStatus(devToken);
+      if (!status || !status.authenticated) {
+        setDevToken(null);
+        setDevPanelOpen(false);
+        setPasscodeModalOpen(true);
+      } else {
+        setDevAuthMode(status.mode);
+      }
+    })();
+  }, [devToken]);
+
+  const handleLockDevPanel = useCallback(() => {
+    setDevToken(null);
+    setDevPanelOpen(false);
+    showToast('Dev Panel locked');
+  }, [showToast]);
+
   useEffect(() => {
     const handleShortcut = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
         e.preventDefault();
-        setDevPanelOpen((prev) => !prev);
+        if (devPanelOpen) {
+          setDevPanelOpen(false);
+        } else {
+          openDevPanelOrPrompt();
+        }
       }
     };
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
-  }, []);
+  }, [devPanelOpen, openDevPanelOrPrompt]);
 
   const handleFilterChange = (filter: ProjectCategory) => {
     setActiveFilter(filter);
@@ -127,12 +156,19 @@ export default function App() {
 
   const syncArchiveToServer = useCallback(
     async (nextDrawings: DrawingOverridesMap, nextProjects: ProjectItem[]) => {
-      const res = await pushServerArchiveConfig(nextDrawings, nextProjects);
+      const res = await pushServerArchiveConfig(nextDrawings, nextProjects, devToken);
+      if (res.unauthorized) {
+        setDevToken(null);
+        setDevPanelOpen(false);
+        setPasscodeModalOpen(true);
+        showToast('Session expired — enter passcode to save to server.');
+        return;
+      }
       if (!res.ok) {
         showToast('Saved locally, but could not sync to server.');
       }
     },
-    [showToast]
+    [devToken, showToast]
   );
 
   const persistOverrides = (
@@ -317,18 +353,29 @@ export default function App() {
           whileHover={{ y: -2, scale: 1.02 }}
           whileTap={{ scale: 0.96 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          onClick={() => setDevPanelOpen(true)}
+          onClick={openDevPanelOrPrompt}
           aria-label="Open Dev Panel for Drawings and Projects"
           className="fixed bottom-3 right-3 sm:bottom-6 sm:left-6 sm:right-auto z-40 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-obsidian/95 backdrop-blur-sm text-white border border-neutral-700 shadow-xl text-[11px] sm:text-xs font-mono hover:bg-neutral-800 transition-colors whitespace-nowrap"
         >
-          <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-            />
-          </svg>
+          {devToken ? (
+            <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+          ) : (
+            <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
+            </svg>
+          )}
           <span className="sm:hidden">Dev</span>
           <span className="hidden sm:inline">Dev Panel</span>
           {totalChanges > 0 && (
@@ -336,8 +383,20 @@ export default function App() {
           )}
         </motion.button>
 
+        <DevPasscodeModal
+          isOpen={passcodeModalOpen}
+          onClose={() => setPasscodeModalOpen(false)}
+          onAuthenticated={(token, mode) => {
+            setDevToken(token);
+            setDevAuthMode(mode);
+            setPasscodeModalOpen(false);
+            setDevPanelOpen(true);
+            showToast('Dev Panel unlocked');
+          }}
+        />
+
         <DevDrawingPanel
-          isOpen={devPanelOpen}
+          isOpen={devPanelOpen && Boolean(devToken)}
           onClose={() => setDevPanelOpen(false)}
           allProjects={allProjects}
           customProjects={customProjects}
@@ -351,6 +410,10 @@ export default function App() {
           onClearCustomProjects={handleClearCustomProjects}
           onImportBundle={handleImportBundle}
           onShowToast={showToast}
+          authMode={devAuthMode}
+          authToken={devToken}
+          onTokenRotated={(nextToken) => setDevToken(nextToken)}
+          onLockPanel={handleLockDevPanel}
         />
 
         <AnimatePresence>

@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { KeyRound, Lock } from 'lucide-react';
 import { ProjectCategory, ProjectItem } from '../data/projects';
+import { changeDevPasscode, DevAuthMode } from '../utils/archiveSync';
 import {
   createMediaId,
   DrawingMediaItem,
@@ -33,6 +35,10 @@ interface DevDrawingPanelProps {
   onClearCustomProjects: () => void;
   onImportBundle: (bundle: { drawings?: DrawingOverridesMap; customProjects?: ProjectItem[] }) => void;
   onShowToast: (msg: string) => void;
+  authMode?: DevAuthMode | null;
+  authToken?: string | null;
+  onTokenRotated?: (token: string) => void;
+  onLockPanel: () => void;
 }
 
 interface DrawingSlot {
@@ -154,6 +160,10 @@ export const DevDrawingPanel: React.FC<DevDrawingPanelProps> = ({
   onClearCustomProjects,
   onImportBundle,
   onShowToast,
+  authMode,
+  authToken,
+  onTokenRotated,
+  onLockPanel,
 }) => {
   const [activeTab, setActiveTab] = useState<DevTab>('drawings');
   const [searchQuery, setSearchQuery] = useState('');
@@ -166,12 +176,26 @@ export const DevDrawingPanel: React.FC<DevDrawingPanelProps> = ({
   const [draftUrlInput, setDraftUrlInput] = useState('');
   const [draftBusy, setDraftBusy] = useState(false);
 
+  const [changePasscodeOpen, setChangePasscodeOpen] = useState(false);
+  const [currentPasscode, setCurrentPasscode] = useState('');
+  const [newPasscode, setNewPasscode] = useState('');
+  const [confirmNewPasscode, setConfirmNewPasscode] = useState('');
+  const [passcodeSaving, setPasscodeSaving] = useState(false);
+  const [passcodeError, setPasscodeError] = useState<string | null>(null);
+
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const draftFileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      setChangePasscodeOpen(false);
+      setCurrentPasscode('');
+      setNewPasscode('');
+      setConfirmNewPasscode('');
+      setPasscodeError(null);
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -575,10 +599,34 @@ export const DevDrawingPanel: React.FC<DevDrawingPanelProps> = ({
                 </h2>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="font-mono text-[11px] text-secondary tabular-nums hidden sm:inline">
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="font-mono text-[11px] text-secondary tabular-nums hidden md:inline mr-1">
                   {allProjects.length} projects · {totalCustomPhotos} photos
                 </span>
+                {authMode === 'claimed' && authToken && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChangePasscodeOpen((prev) => !prev);
+                      setPasscodeError(null);
+                    }}
+                    title="Change Dev Panel passcode"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-hairline bg-surface-warm text-[11px] font-mono text-black hover:bg-neutral-200 transition-colors"
+                  >
+                    <KeyRound className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Passcode</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onLockPanel}
+                  title="Lock Dev Panel"
+                  aria-label="Lock Dev Panel"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-hairline bg-white text-[11px] font-mono text-black hover:bg-neutral-100 transition-colors"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Lock</span>
+                </button>
                 <button
                   type="button"
                   onClick={onClose}
@@ -589,6 +637,96 @@ export const DevDrawingPanel: React.FC<DevDrawingPanelProps> = ({
                 </button>
               </div>
             </div>
+
+            {changePasscodeOpen && authMode === 'claimed' && authToken && (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setPasscodeError(null);
+                  if (!currentPasscode) {
+                    setPasscodeError('Enter your current passcode.');
+                    return;
+                  }
+                  if (newPasscode.trim().length < 4) {
+                    setPasscodeError('New passcode must be at least 4 characters.');
+                    return;
+                  }
+                  if (newPasscode !== confirmNewPasscode) {
+                    setPasscodeError('New passcodes do not match.');
+                    return;
+                  }
+                  setPasscodeSaving(true);
+                  const res = await changeDevPasscode(currentPasscode, newPasscode, authToken);
+                  setPasscodeSaving(false);
+                  if (!res.ok || !res.token) {
+                    setPasscodeError(res.error ?? 'Failed to update passcode.');
+                    return;
+                  }
+                  onTokenRotated?.(res.token);
+                  setCurrentPasscode('');
+                  setNewPasscode('');
+                  setConfirmNewPasscode('');
+                  setChangePasscodeOpen(false);
+                  onShowToast('Dev Panel passcode updated');
+                }}
+                className="px-6 py-4 border-b border-hairline bg-surface-warm space-y-3 shrink-0"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                    Update Dev Panel Passcode
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setChangePasscodeOpen(false)}
+                    className="font-mono text-[11px] text-secondary hover:text-black"
+                  >
+                    Cancel
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    value={currentPasscode}
+                    onChange={(e) => setCurrentPasscode(e.target.value)}
+                    placeholder="Current passcode"
+                    className="px-3 py-2 rounded-lg bg-white border border-hairline text-xs font-mono text-black focus:outline-none focus:ring-1 focus:ring-black"
+                  />
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    value={newPasscode}
+                    onChange={(e) => setNewPasscode(e.target.value)}
+                    placeholder="New passcode (4+ chars)"
+                    className="px-3 py-2 rounded-lg bg-white border border-hairline text-xs font-mono text-black focus:outline-none focus:ring-1 focus:ring-black"
+                  />
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    value={confirmNewPasscode}
+                    onChange={(e) => setConfirmNewPasscode(e.target.value)}
+                    placeholder="Confirm new passcode"
+                    className="px-3 py-2 rounded-lg bg-white border border-hairline text-xs font-mono text-black focus:outline-none focus:ring-1 focus:ring-black"
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {passcodeError ? (
+                    <span className="text-xs font-mono text-red-700">{passcodeError}</span>
+                  ) : (
+                    <span className="text-[11px] font-mono text-text-muted">
+                      Active sessions are rotated immediately after update.
+                    </span>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={passcodeSaving}
+                    className="px-4 py-1.5 rounded-full bg-black text-white text-[11px] font-mono hover:bg-neutral-800 disabled:opacity-50"
+                  >
+                    {passcodeSaving ? 'Updating...' : 'Save Passcode'}
+                  </button>
+                </div>
+              </form>
+            )}
 
             {/* Mode Switcher + Global Export/Import */}
             <div className="px-6 py-3.5 border-b border-hairline bg-surface-warm flex flex-wrap items-center justify-between gap-3 shrink-0">
