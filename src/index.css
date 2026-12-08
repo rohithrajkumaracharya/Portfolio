@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-container-high: #e8e8e7;
+  --color-surface-container-low: #f4f4f3;
+  --color-surface: #f9f9f8;
+  --color-primary: #000000;
+  --color-secondary: #5f5e5e;
+  --color-text-muted: #6e6e6c;
+  --color-surface-warm: #f7f7f6;
+  --color-surface-canvas: #ffffff;
+  --color-hairline: #e8e8e6;
+  --color-border-dark: #111111;
+  --color-obsidian: #0a0a0a;
+  --color-graphite: #1f1f1f;
+
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --tracking-tighterDisplay: -0.04em;
+  --tracking-tightHeadline: -0.025em;
+  --tracking-kicker: 0.18em;
+}
+
+@layer base {
+  body {
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+
+.hairline-b {
+  border-bottom: 1px solid #e8e8e6;
+}
+
+.hairline-t {
+  border-top: 1px solid #e8e8e6;
+}
+
+/* Scroll reveal transitions */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-init.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-100 {
+  transition-delay: 100ms;
+}
+.delay-150 {
+  transition-delay: 150ms;
+}
+.delay-200 {
+  transition-delay: 200ms;
+}
+.delay-300 {
+  transition-delay: 300ms;
+}
+.delay-400 {
+  transition-delay: 400ms;
+}
+
+/* Nav Link Micro-Interaction with Magnetic Underline Accent */
+.nav-link-editorial {
+  position: relative;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-editorial:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Editorial Button Micro-interaction */
+.btn-magnetic {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease;
+  will-change: transform;
+}
+.btn-magnetic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12),
+    0 8px 10px -6px rgba(0, 0, 0, 0.08);
+}
+.btn-magnetic:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+.btn-arrow-nudge:hover .arrow-icon {
+  transform: translateX(4px);
+}
+.arrow-icon {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Blueprint Card Hover & Laser Scan Animation */
+.blueprint-card {
+  transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease;
+}
+@media (hover: hover) {
+  .blueprint-card {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.4s ease;
+  }
+  .blueprint-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 26px 50px -12px rgba(0, 0, 0, 0.09);
+    border-color: #c6c6c6;
+  }
+  .blueprint-card:hover .cad-preview {
+    transform: scale(1.035);
+  }
+  .blueprint-card:hover .card-arrow-circle {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+    transform: translateX(3px);
+  }
+}
+.card-arrow-circle {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cad-preview {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Blueprint Laser Grid Scanning Sweep */
+.blueprint-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  animation: blueprintScan 6s ease-in-out infinite;
+}
+@keyframes blueprintScan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Architectural CAD Drawing subtle reveal on enter (WebKit-safe, never clips long paths) */
+.cad-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.revealed .cad-svg line:not([stroke-dasharray]),
+.revealed .cad-svg polyline:not([stroke-dasharray]),
+.revealed .cad-svg polygon:not([stroke-dasharray]),
+.revealed .cad-svg path:not([stroke-dasharray]) {
+  animation: cadDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@media (hover: hover) {
+  .blueprint-card:hover .cad-svg line:not([stroke-dasharray]),
+  .blueprint-card:hover .cad-svg polyline:not([stroke-dasharray]),
+  .blueprint-card:hover .cad-svg polygon:not([stroke-dasharray]),
+  .blueprint-card:hover .cad-svg path:not([stroke-dasharray]) {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.25));
+  }
+}
+@keyframes cadDraw {
+  0% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Continuous Architectural Specification Ribbon Marquee */
+.marquee-viewport {
+  overflow: hidden;
+  user-select: none;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 34s linear infinite;
+}
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Subtle Drafting Grid Surface */
+.drafting-grid-light {
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Coordinate tracking badge micro-interaction */
+.coord-badge {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.blueprint-card:hover .coord-badge,
+.cad-viewport:hover .coord-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide horizontal scrollbar on filter bar */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #fafafa;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #000000;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .blueprint-scan-line {
+    display: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

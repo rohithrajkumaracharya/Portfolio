@@ -1,0 +1,269 @@
+{
+  "version": 2,
+  "drawings": {
+    "project-11": {
+      "items": [
+        {
+          "id": "media-1796024821179-0gigx",
+          "src": "/archive-media/project-11-1-media-1796024821179-0gigx.webp",
+          "fileName": "cross_section_cad.png"
+        },
+        {
+          "id": "media-1796024927223-hj5wh",
+          "src": "/archive-media/project-11-2-media-1796024927223-hj5wh.webp",
+          "fileName": "pedestal_detail_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T07:48:47.223Z"
+    },
+    "project-10": {
+      "items": [
+        {
+          "id": "media-1796025255745-tod3d",
+          "src": "/archive-media/project-10-1-media-1796025255745-tod3d.webp",
+          "fileName": "hsr_balcony_details_cad.png"
+        },
+        {
+          "id": "media-1796025264807-85qen",
+          "src": "/archive-media/project-10-2-media-1796025264807-85qen.webp",
+          "fileName": "hsr_staircase_elevation_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T07:54:24.807Z"
+    },
+    "project-09": {
+      "items": [
+        {
+          "id": "media-1796025499567-xbpqn",
+          "src": "/archive-media/project-09-1-media-1796025499567-xbpqn.png",
+          "fileName": "Screenshot 2026-11-30 132759.png"
+        },
+        {
+          "id": "media-1796025527174-7e3nx",
+          "src": "/archive-media/project-09-2-media-1796025527174-7e3nx.png",
+          "fileName": "Screenshot 2026-11-30 132836.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T07:58:47.175Z"
+    },
+    "project-06": {
+      "items": [
+        {
+          "id": "media-1796025981856-w8dld",
+          "src": "/archive-media/project-06-1-media-1796025981856-w8dld.png",
+          "fileName": "Screenshot 2026-11-30 133607.png"
+        },
+        {
+          "id": "media-1796026049020-5qsbi",
+          "src": "/archive-media/project-06-2-media-1796026049020-5qsbi.png",
+          "fileName": "Screenshot 2026-11-30 133717.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T08:07:29.020Z"
+    },
+    "project-07": {
+      "items": [
+        {
+          "id": "media-1796033854588-f48h7",
+          "src": "/archive-media/project-07-1-media-1796033854588-f48h7.webp",
+          "fileName": "hospital_site_plan_cad.png"
+        },
+        {
+          "id": "media-1796033853802-ppzyr",
+          "src": "/archive-media/project-07-2-media-1796033853802-ppzyr.webp",
+          "fileName": "hospital_first_floor_fire_layout_cad.png"
+        },
+        {
+          "id": "media-1796033853627-0el7d",
+          "src": "/archive-media/project-07-3-media-1796033853627-0el7d.webp",
+          "fileName": "hospital_fire_legend_cad.png"
+        },
+        {
+          "id": "media-1796033854040-xf2n1",
+          "src": "/archive-media/project-07-4-media-1796033854040-xf2n1.webp",
+          "fileName": "hospital_ground_floor_exit_map_cad.png"
+        },
+        {
+          "id": "media-1796033854224-8cs5m",
+          "src": "/archive-media/project-07-5-media-1796033854224-8cs5m.webp",
+          "fileName": "hospital_ground_floor_fire_layout_cad.png"
+        },
+        {
+          "id": "media-1796033854391-e8syk",
+          "src": "/archive-media/project-07-6-media-1796033854391-e8syk.webp",
+          "fileName": "hospital_second_floor_fire_layout_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T10:17:44.490Z"
+    },
+    "project-08": {
+      "items": [
+        {
+          "id": "media-1796035035173-k94ob",
+          "src": "/archive-media/project-08-1-media-1796035035173-k94ob.png",
+          "fileName": "hospital2_front_elevation_cad.png"
+        },
+        {
+          "id": "media-1796035035003-vape4",
+          "src": "/archive-media/project-08-2-media-1796035035003-vape4.png",
+          "fileName": "hospital2_basement_plan_cad.png"
+        },
+        {
+          "id": "media-1796035035167-22ygi",
+          "src": "/archive-media/project-08-3-media-1796035035167-22ygi.webp",
+          "fileName": "hospital2_first_floor_plan_cad.png"
+        },
+        {
+          "id": "media-1796035035345-2uj2g",
+          "src": "/archive-media/project-08-4-media-1796035035345-2uj2g.webp",
+          "fileName": "hospital2_ground_floor_plan_cad.png"
+        },
+        {
+          "id": "media-1796035035509-2pace",
+          "src": "/archive-media/project-08-5-media-1796035035509-2pace.webp",
+          "fileName": "hospital2_second_floor_plan_cad.png"
+        },
+        {
+          "id": "media-1796035035632-01rcl",
+          "src": "/archive-media/project-08-6-media-1796035035632-01rcl.webp",
+          "fileName": "hospital2_section_cad.png"
+        },
+        {
+          "id": "media-1796035035771-y7cfv",
+          "src": "/archive-media/project-08-7-media-1796035035771-y7cfv.webp",
+          "fileName": "hospital2_third_floor_plan_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T10:37:21.732Z"
+    },
+    "project-05": {
+      "items": [
+        {
+          "id": "media-1796035133103-mj4pa",
+          "src": "/archive-media/project-05-1-media-1796035133103-mj4pa.png",
+          "fileName": "food_factory_sld_overview_cad.png"
+        },
+        {
+          "id": "media-1796035172484-rjget",
+          "src": "/archive-media/project-05-2-media-1796035172484-rjget.png",
+          "fileName": "Screenshot 2026-11-30 160918.png"
+        },
+        {
+          "id": "media-1796035213050-cptx8",
+          "src": "/archive-media/project-05-3-media-1796035213050-cptx8.png",
+          "fileName": "Screenshot 2026-11-30 161005.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T10:40:13.050Z"
+    },
+    "project-04": {
+      "items": [
+        {
+          "id": "media-1796035939854-pgzca",
+          "src": "/archive-media/project-04-1-media-1796035939854-pgzca.webp",
+          "fileName": "factory_admin_ground_floor_cad.png"
+        },
+        {
+          "id": "media-1796035939982-7alnd",
+          "src": "/archive-media/project-04-2-media-1796035939982-7alnd.webp",
+          "fileName": "factory_admin_third_floor_cad.png"
+        },
+        {
+          "id": "media-1796035940145-bv8wy",
+          "src": "/archive-media/project-04-3-media-1796035940145-bv8wy.webp",
+          "fileName": "factory_assembly_area_map_2_cad.png"
+        },
+        {
+          "id": "media-1796035940262-rq14a",
+          "src": "/archive-media/project-04-4-media-1796035940262-rq14a.webp",
+          "fileName": "food_factory_sld_overview_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T10:52:20.262Z"
+    },
+    "project-03": {
+      "items": [
+        {
+          "id": "media-1796036602324-rxwid",
+          "src": "/archive-media/project-03-1-media-1796036602324-rxwid.webp",
+          "fileName": "goa_monopole_cross_arm_cad.png"
+        },
+        {
+          "id": "media-1796036602329-7i5pc",
+          "src": "/archive-media/project-03-2-media-1796036602329-7i5pc.png",
+          "fileName": "goa_R6_level_profile_cad.png"
+        },
+        {
+          "id": "media-1796036602332-pz59g",
+          "src": "/archive-media/project-03-3-media-1796036602332-pz59g.png",
+          "fileName": "goa_R14_level_profile_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-11-30T11:03:22.332Z"
+    },
+    "project-02": {
+      "items": [
+        {
+          "id": "media-1796115705948-70h8r",
+          "src": "/archive-media/project-02-1-media-1796115705948-70h8r.webp",
+          "fileName": "villa_ground_floor_plan_cad.png"
+        },
+        {
+          "id": "media-1796115706238-4ocvf",
+          "src": "/archive-media/project-02-2-media-1796115706238-4ocvf.webp",
+          "fileName": "villa_plinth_beam_layout_cad.png"
+        },
+        {
+          "id": "media-1796115706367-evg4x",
+          "src": "/archive-media/project-02-3-media-1796115706367-evg4x.webp",
+          "fileName": "villa_SC1_base_plate_cad.png"
+        },
+        {
+          "id": "media-1796115706505-pd1vq",
+          "src": "/archive-media/project-02-4-media-1796115706505-pd1vq.webp",
+          "fileName": "villa_section_foundation_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-12-01T09:01:46.505Z"
+    },
+    "project-01": {
+      "items": [
+        {
+          "id": "media-1796118561949-m4opd",
+          "src": "/archive-media/project-01-1-media-1796118561949-m4opd.webp",
+          "fileName": "factory_asbuilt_section_CC_cad.png"
+        },
+        {
+          "id": "media-1796118565674-dc0qr",
+          "src": "/archive-media/project-01-2-media-1796118565674-dc0qr.webp",
+          "fileName": "factory_asbuilt_section_XX_cad.png"
+        }
+      ],
+      "fit": "contain",
+      "surface": "dark",
+      "updatedAt": "2026-12-01T09:49:25.674Z"
+    }
+  },
+  "customProjects": [],
+  "updatedAt": "2026-12-06T13:14:29.630Z"
+}

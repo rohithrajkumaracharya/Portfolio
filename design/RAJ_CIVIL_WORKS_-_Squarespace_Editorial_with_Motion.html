@@ -1,0 +1,1740 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RAJ CIVIL WORKS | Consulting · Design · Construction</title>
+<meta content="Portfolio of RAJ CIVIL WORKS — Civil &amp; Structural Engineering Practice led by Rohith Rajkumar Acharya, B.Tech Civil Engineering, Mysuru." name="description">
+<!-- Google Fonts: Hanken Grotesk & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#e8e8e7",
+            "surface-container-low": "#f4f4f3",
+            "surface": "#f9f9f8",
+            "primary": "#000000",
+            "secondary": "#5f5e5e",
+            "text-muted": "#6E6E6C",
+            "surface-warm": "#F7F7F6",
+            "surface-canvas": "#FFFFFF",
+            "hairline": "#E8E8E6",
+            "border-dark": "#111111",
+            "obsidian": "#0A0A0A",
+            "graphite": "#1F1F1F"
+          },
+          fontFamily: {
+            sans: ['"Hanken Grotesk"', 'sans-serif'],
+            display: ['"Hanken Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          letterSpacing: {
+            tighterDisplay: '-0.04em',
+            tightHeadline: '-0.025em',
+            kicker: '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    /* Squarespace Editorial Aesthetics & Micro-interactions */
+    body {
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .hairline-b {
+      border-bottom: 1px solid #E8E8E6;
+    }
+
+    .hairline-t {
+      border-top: 1px solid #E8E8E6;
+    }
+
+    /* Scroll reveal transitions */
+    .reveal-init {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-init.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger helpers */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-150 { transition-delay: 150ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Nav Link Micro-Interaction with Magnetic Underline Accent */
+    .nav-link-editorial {
+      position: relative;
+      transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link-editorial::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link-editorial:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Squarespace Button Micro-interaction */
+    .btn-magnetic {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+      will-change: transform;
+    }
+    .btn-magnetic:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+    }
+    .btn-magnetic:active {
+      transform: translateY(0px) scale(0.985);
+    }
+
+    .btn-arrow-nudge:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+    .arrow-icon {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Blueprint Card Hover & Laser Scan Animation */
+    .blueprint-card {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+      will-change: transform;
+    }
+    .blueprint-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 50px -12px rgba(0, 0, 0, 0.09);
+      border-color: #C6C6C6;
+    }
+    .blueprint-card:hover .cad-preview {
+      transform: scale(1.035);
+    }
+    .blueprint-card:hover .card-arrow-circle {
+      background-color: #000000;
+      color: #FFFFFF;
+      border-color: #000000;
+      transform: translateX(3px);
+    }
+    .card-arrow-circle {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cad-preview {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Blueprint Laser Grid Scanning Sweep */
+    .blueprint-scan-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.7) 50%, transparent 100%);
+      opacity: 0;
+      pointer-events: none;
+      animation: blueprintScan 6s ease-in-out infinite;
+    }
+    @keyframes blueprintScan {
+      0% { top: 0%; opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.6; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    /* Architectural CAD Drawing stroke trace on enter */
+    .revealed svg line,
+    .revealed svg polyline,
+    .revealed svg rect,
+    .revealed svg polygon,
+    .revealed svg path {
+      animation: cadDraw 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cadDraw {
+      0% {
+        stroke-dasharray: 400;
+        stroke-dashoffset: 400;
+        opacity: 0.2;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    /* Coordinate tracking badge micro-interaction */
+    .coord-badge {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .blueprint-card:hover .coord-badge,
+    .cad-viewport:hover .coord-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAFA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #000000;
+    }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-init {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .blueprint-scan-line {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FFFFFF] text-primary font-sans antialiased selection:bg-black selection:text-white overflow-x-hidden min-h-screen flex flex-col justify-between">
+<!-- =====================================================================
+       1. ICONIC SQUARESPACE MINIMALIST HEADER
+  ====================================================================== -->
+<header class="sticky top-0 z-40 bg-[#FFFFFF]/90 backdrop-blur-xl border-b border-hairline transition-all duration-300" id="site-header">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-16 h-20 sm:h-24 flex items-center justify-between">
+<!-- Minimal Architectural Brand Mark -->
+<a class="flex items-center gap-4 group" href="#top">
+<div class="w-10 h-10 bg-black text-white flex items-center justify-center rounded-full transition-transform duration-500 cubic-bezier(0.16,1,0.3,1) group-hover:scale-95 group-hover:rotate-[-6deg] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiEYXWnXPX1Ee5zmq8rcxOuhWN8dtNBKP76RHksuJsx3jaoSkPf-WyKQJhhxYNjFhzI-r1qCQQyV9rWPvFgAw-FofQTLMHttfxKUI2QJAuQCGvnbbP89dBQSsdHfiaiSwcUb7GE7xf3xF8N1Yv_MMcWQ3QPf8-gXQoCqkyP8qK7JjT0Wc29yCnWD8R9byXM0QtTyieEHfArKlrSiG-tl_KvaFN4d96ZzDBEQ5HT4P2KS5uV8kosy9i1A" alt="RAJ CIVIL WORKS Logo" class="w-full h-full object-cover rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-display font-bold text-sm tracking-tight text-black uppercase leading-tight group-hover:text-neutral-700 transition-colors">
+            Raj Civil Works
+          </span>
+<span class="font-mono text-[10px] tracking-kicker text-text-muted uppercase mt-0.5">
+            Mysuru · Est. 2020
+          </span>
+</div>
+</a>
+<!-- Clean Editorial Nav Links with Magnetic Underline -->
+<nav class="hidden md:flex items-center gap-10 text-[13px] font-medium tracking-tight text-secondary">
+<a class="nav-link-editorial hover:text-black" href="#practice">Practice</a>
+<a class="nav-link-editorial hover:text-black" href="#capabilities">Capabilities</a>
+<a class="nav-link-editorial hover:text-black flex items-center gap-2" href="#works">
+          Selected Works
+          <span class="text-[10px] font-mono tracking-widest px-2 py-0.5 rounded-full bg-surface-container-low text-black border border-hairline transition-transform duration-300 group-hover:scale-105">11–01</span>
+</a>
+<a class="nav-link-editorial hover:text-black" href="#credentials">Credentials</a>
+<a class="nav-link-editorial hover:text-black" href="#contact">Contact</a>
+</nav>
+<!-- Squarespace Signature Action Pill -->
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-black text-white text-[13px] font-medium tracking-tight hover:bg-neutral-800 btn-magnetic" href="#contact">
+          Start a Project
+        </a>
+<button aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-full border border-hairline flex items-center justify-center text-black hover:bg-surface-container-low transition-colors" id="mobile-menu-btn" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer -->
+<div class="hidden md:hidden border-t border-hairline bg-white px-6 py-6 space-y-4 transition-all duration-300" id="mobile-menu">
+<a class="block text-base font-medium text-black" href="#practice">Practice</a>
+<a class="block text-base font-medium text-black" href="#capabilities">Capabilities</a>
+<a class="block text-base font-medium text-black" href="#works">Selected Works (11–01)</a>
+<a class="block text-base font-medium text-black" href="#credentials">Credentials</a>
+<a class="block text-base font-medium text-black" href="#contact">Contact</a>
+<div class="pt-4">
+<a class="block w-full text-center py-3 rounded-full bg-black text-white text-sm font-medium btn-magnetic" href="#contact">Start a Project</a>
+</div>
+</div>
+</header>
+<main>
+<!-- =====================================================================
+         2. MASSIVE EDITORIAL HERO SECTION (SQUARESPACE STYLE)
+    ====================================================================== -->
+<section class="relative pt-12 pb-20 sm:pt-20 sm:pb-32 bg-[#FFFFFF] border-b border-hairline overflow-hidden" id="top">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+<!-- Category Kicker -->
+<div class="inline-flex items-center gap-3 mb-8 sm:mb-12 reveal-init revealed">
+<span class="w-2 h-2 rounded-full bg-black animate-pulse"></span>
+<span class="font-mono text-[11px] uppercase tracking-kicker text-text-muted font-medium">
+            Civil &amp; Structural Engineering Practice · Mysuru, KA
+          </span>
+</div>
+<!-- Giant Typography Statement -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+<div class="lg:col-span-8 reveal-init delay-100 revealed">
+<h1 class="font-display font-medium text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tighterDisplay leading-[1.03] text-black">
+              A foundation for great works.
+            </h1>
+<p class="font-display font-normal text-2xl sm:text-3xl md:text-4xl tracking-tight text-neutral-400 mt-4 leading-snug">
+              Precision structural detailing, engineering calculation &amp; site execution.
+            </p>
+<div class="mt-8 sm:mt-10 max-w-2xl text-base sm:text-lg text-secondary leading-relaxed font-light">
+              Led by <span class="text-black font-medium">Rohith Rajkumar Acharya, B.Tech (Civil Engineering)</span>, RAJ CIVIL WORKS delivers calculated structural frameworks, steel trusses, RCC foundation engineering, statutory industrial factory dossiers, and site-level supervision across Karnataka &amp; Goa.
+            </div>
+<div class="mt-10 flex flex-wrap items-center gap-4 btn-arrow-nudge">
+<a class="px-8 py-4 rounded-full bg-black text-white text-sm font-medium hover:bg-neutral-800 transition-all shadow-sm btn-magnetic flex items-center gap-2" href="#works">
+<span>Explore Selected Works (11 → 01)</span>
+<span class="arrow-icon">→</span>
+</a>
+<a class="px-8 py-4 rounded-full border border-hairline bg-surface hover:bg-surface-container-high text-black text-sm font-medium transition-all btn-magnetic" href="tel:+919449399228">
+                Direct Line: +91 9449399228
+              </a>
+</div>
+</div>
+<!-- Architectural Specimen Spec Card -->
+<div class="lg:col-span-4 reveal-init delay-200 revealed">
+<div class="bg-surface-warm border border-hairline rounded-3xl p-7 sm:p-8 space-y-6 hover:shadow-lg transition-shadow duration-500">
+<div class="flex items-center justify-between border-b border-hairline pb-4">
+<span class="font-mono text-xs uppercase tracking-kicker text-text-muted">Practice Specimen</span>
+<span class="font-mono text-xs text-black font-semibold">11 Works Filed</span>
+</div>
+<div class="space-y-4 font-mono text-xs text-secondary">
+<div class="flex justify-between items-center py-1">
+<span>Standards</span>
+<span class="text-black font-medium">IS 800 · IS 456 · NBC 2016</span>
+</div>
+<div class="flex justify-between items-center py-1 border-t border-hairline">
+<span>Specialization</span>
+<span class="text-black font-medium">SHS / RHS Trusses · RCC Frames</span>
+</div>
+<div class="flex justify-between items-center py-1 border-t border-hairline">
+<span>Industrial Scope</span>
+<span class="text-black font-medium">30+ Blocks Documented</span>
+</div>
+<div class="flex justify-between items-center py-1 border-t border-hairline">
+<span>Statutory Licences</span>
+<span class="text-black font-medium">DDF Approvals &amp; Fire Safety</span>
+</div>
+</div>
+<div class="pt-2">
+<div class="h-28 rounded-2xl bg-black overflow-hidden relative border border-hairline flex items-center justify-center p-3 group cad-viewport">
+<div class="blueprint-scan-line"></div>
+<div class="w-full h-full relative z-10 transition-transform duration-700 cubic-bezier(0.16,1,0.3,1) group-hover:scale-105">
+<svg class="w-full h-full" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#8C96A5" stroke-width="1.5" x1="40" x2="560" y1="275" y2="275"></line>
+<rect fill="#1E3250" height="18" stroke="#FFFFFF" stroke-width="1.5" width="36" x="92" y="266"></rect>
+<rect fill="#1E3250" height="18" stroke="#FFFFFF" stroke-width="1.5" width="36" x="472" y="266"></rect>
+<rect fill="#FFFFFF" height="198" width="8" x="106" y="68"></rect>
+<rect fill="#FFFFFF" height="158" width="8" x="486" y="108"></rect>
+<line stroke="#FFFFFF" stroke-width="2" x1="90" x2="512" y1="54" y2="98"></line>
+<line stroke="#999999" stroke-width="1.5" x1="110" x2="490" y1="68" y2="108"></line>
+<polyline fill="none" points="110,84 110,68 173,90 173,75 236,96 236,81 300,102 300,88 363,109 363,95 426,115 426,101 490,122 490,108" stroke="#FFFFFF" stroke-width="1.2"></polyline>
+</svg>
+</div>
+<span class="absolute bottom-2 right-3 font-mono text-[9px] text-white/70 uppercase">CAD Blueprint 11</span>
+<span class="absolute top-2 left-3 font-mono text-[9px] text-emerald-400 coord-badge uppercase tracking-wider">▲ X: 32'-9" · Y: 20'-0"</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Metric Ticker Band with Staggered Reveal -->
+<div class="mt-20 pt-10 border-t border-hairline grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="reveal-init delay-100 revealed">
+<div class="text-3xl sm:text-4xl font-display font-semibold tracking-tight text-black">11</div>
+<div class="font-mono text-xs text-text-muted uppercase tracking-wider mt-1">Archived Works</div>
+</div>
+<div class="reveal-init delay-200 revealed">
+<div class="text-3xl sm:text-4xl font-display font-semibold tracking-tight text-black">IS 800/456</div>
+<div class="font-mono text-xs text-text-muted uppercase tracking-wider mt-1">Structural Codes</div>
+</div>
+<div class="reveal-init delay-300 revealed">
+<div class="text-3xl sm:text-4xl font-display font-semibold tracking-tight text-black">30+ Blocks</div>
+<div class="font-mono text-xs text-text-muted uppercase tracking-wider mt-1">Industrial Complexes</div>
+</div>
+<div class="reveal-init delay-400 revealed">
+<div class="text-3xl sm:text-4xl font-display font-semibold tracking-tight text-black">100% Direct</div>
+<div class="font-mono text-xs text-text-muted uppercase tracking-wider mt-1">Site &amp; Foundation Execution</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =====================================================================
+         3. CINEMATIC DISCIPLINE & CAPABILITIES (DARK / CONTRAST BLOCK)
+    ====================================================================== -->
+<section class="py-24 sm:py-32 bg-obsidian text-white border-b border-border-dark" id="practice">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-16" id="capabilities">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-16 border-b border-neutral-800 reveal-init revealed">
+<div class="max-w-2xl">
+<span class="font-mono text-xs uppercase tracking-kicker text-neutral-400">01 / Practice Philosophy</span>
+<h2 class="font-display font-normal text-3xl sm:text-5xl tracking-tightHeadline mt-3 text-white">
+              Engineering rigor from structural calculation to physical form.
+            </h2>
+</div>
+<div class="max-w-md text-sm text-neutral-400 font-light leading-relaxed">
+            Every millimeter drawn in CAD translates directly to steel cut in the fabrication shop and concrete poured at the footing. We unite theoretical structural design with uncompromising on-site accountability.
+          </div>
+</div>
+<!-- Three Asymmetrical Capability Pillars with Staggered Reveal -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-16">
+<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 flex flex-col justify-between h-full hover:border-neutral-700 hover:-translate-y-2 transition-all duration-500 reveal-init delay-100 revealed">
+<div>
+<span class="font-mono text-xs tracking-widest text-neutral-400">01 — CAPABILITY</span>
+<h3 class="font-display font-medium text-xl sm:text-2xl text-white mt-6 mb-3">
+                Consulting &amp; Statutory Approvals
+              </h3>
+<p class="text-sm text-neutral-400 leading-relaxed font-light">
+                Preparation and signatory certification for Department of Factories (DDF) industrial records, hospital clinical licensing sets, and municipal compliance drawings.
+              </p>
+</div>
+<div class="pt-8 mt-8 border-t border-neutral-800 font-mono text-[11px] text-neutral-400 uppercase">
+              • DDF Licensing · Fire Approvals · As-Builts
+            </div>
+</div>
+<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 flex flex-col justify-between h-full hover:border-neutral-700 hover:-translate-y-2 transition-all duration-500 reveal-init delay-200 revealed">
+<div>
+<span class="font-mono text-xs tracking-widest text-neutral-400">02 — CAPABILITY</span>
+<h3 class="font-display font-medium text-xl sm:text-2xl text-white mt-6 mb-3">
+                Structural Design &amp; Steel Detailing
+              </h3>
+<p class="text-sm text-neutral-400 leading-relaxed font-light">
+                Mono-slope trusses, hollow tube profiles (SHS/RHS), industrial warehouse framing, multi-level egress additions, and detailed RCC connection schedules.
+              </p>
+</div>
+<div class="pt-8 mt-8 border-t border-neutral-800 font-mono text-[11px] text-neutral-400 uppercase">
+              • IS 800 Detailing · Base Plates · Trusses
+            </div>
+</div>
+<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 flex flex-col justify-between h-full hover:border-neutral-700 hover:-translate-y-2 transition-all duration-500 reveal-init delay-300 revealed">
+<div>
+<span class="font-mono text-xs tracking-widest text-neutral-400">03 — CAPABILITY</span>
+<h3 class="font-display font-medium text-xl sm:text-2xl text-white mt-6 mb-3">
+                Site Execution &amp; Civil Survey
+              </h3>
+<p class="text-sm text-neutral-400 leading-relaxed font-light">
+                Direct turnkey execution for stepped stone foundations, plinth beam casting, precision column alignment, reduced level surveys, and high-voltage transmission lines.
+              </p>
+</div>
+<div class="pt-8 mt-8 border-t border-neutral-800 font-mono text-[11px] text-neutral-400 uppercase">
+              • Foundation Casting · RL Level Control · Total Station
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- =====================================================================
+         4. EDITORIAL GALLERY & PROJECT SHOWCASE (11 DOWN TO 01)
+    ====================================================================== -->
+<section class="py-24 sm:py-32 bg-surface border-b border-hairline" id="works">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+<!-- Header & Category Switcher -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 sm:mb-16 reveal-init revealed">
+<div>
+<div class="font-mono text-xs uppercase tracking-kicker text-text-muted mb-2">02 / Project Archive</div>
+<h2 class="font-display font-medium text-3xl sm:text-5xl tracking-tightHeadline text-black">
+              Selected Works
+            </h2>
+<p class="text-secondary text-sm sm:text-base mt-2 font-light">
+              Explore 11 engineering assignments across structural design, site execution, and statutory licensing.
+            </p>
+</div>
+<!-- Minimalist Filter Pill Controls with Springy Transitions -->
+<div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="filter-bar">
+<button class="filter-btn active shrink-0 px-4 py-2 rounded-full text-xs font-mono bg-black text-white transition-all duration-300 transform hover:scale-105 active:scale-95" data-filter="all">
+              All (11)
+            </button>
+<button class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-mono bg-white text-secondary border border-hairline hover:text-black hover:border-black transition-all duration-300 transform hover:scale-105 active:scale-95" data-filter="structural">
+              Structural
+            </button>
+<button class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-mono bg-white text-secondary border border-hairline hover:text-black hover:border-black transition-all duration-300 transform hover:scale-105 active:scale-95" data-filter="buildings">
+              Residential &amp; Healthcare
+            </button>
+<button class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-mono bg-white text-secondary border border-hairline hover:text-black hover:border-black transition-all duration-300 transform hover:scale-105 active:scale-95" data-filter="industrial">
+              Industrial
+            </button>
+<button class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-mono bg-white text-secondary border border-hairline hover:text-black hover:border-black transition-all duration-300 transform hover:scale-105 active:scale-95" data-filter="safety-mep">
+              Fire &amp; MEP
+            </button>
+<button class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-mono bg-white text-secondary border border-hairline hover:text-black hover:border-black transition-all duration-300 transform hover:scale-105 active:scale-95" data-filter="survey">
+              Survey
+            </button>
+</div>
+</div>
+<!-- Squarespace-style Dynamic Gallery Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+        <article onclick="openProjectModal(0)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><line x1="40" y1="275" x2="560" y2="275" stroke="#475569" stroke-width="1.5"></line><rect x="92" y="266" width="36" height="18" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"></rect><rect x="472" y="266" width="36" height="18" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"></rect><rect x="106" y="68" width="8" height="198" fill="#FFFFFF"></rect><rect x="486" y="108" width="8" height="158" fill="#FFFFFF"></rect><line x1="90" y1="54" x2="512" y2="98" stroke="#FFFFFF" stroke-width="3"></line><line x1="110" y1="68" x2="490" y2="108" stroke="#94A3B8" stroke-width="2"></line><line x1="110" y1="84" x2="490" y2="122" stroke="#94A3B8" stroke-width="2"></line><polyline points="110,84 110,68 173,90 173,75 236,96 236,81 300,102 300,88 363,109 363,95 426,115 426,101 490,122 490,108" fill="none" stroke="#CBD5E1" stroke-width="1.4"></polyline><text x="180" y="42" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="600">6° MONO-SLOPE GALVALUME ROOF</text><text x="230" y="295" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">SPAN: 32'-9" C/C</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 11</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Structural &amp; Steel</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Jigani, Bengaluru</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #11</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #11</span>
+                <span class="text-black font-medium">3,865 sq ft</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Steel Warehouse Shed, Jigani
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Structural design and detailing of a proposed 3,865 sq ft mono-slope steel warehouse shed (32'-9" c/c span × 118' length) engineered with tubular hollow-section trusses, SHS columns, and M25 RCC pedestals.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(1)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init delay-100 revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><rect x="60" y="36" width="120" height="252" fill="#1E293B" stroke="#475569" stroke-width="1.5"></rect><line x1="184" y1="36" x2="184" y2="288" stroke="#94A3B8" stroke-width="2"></line><line x1="360" y1="36" x2="360" y2="288" stroke="#94A3B8" stroke-width="2"></line><g stroke="#FFFFFF" stroke-width="2.5"><line x1="180" y1="48" x2="365" y2="48"></line><line x1="180" y1="102" x2="365" y2="102"></line><line x1="180" y1="156" x2="365" y2="156"></line><line x1="180" y1="210" x2="365" y2="210"></line><line x1="180" y1="258" x2="365" y2="258"></line></g><polyline points="365,48 455,75 365,102 455,129 365,156 455,183 365,210 455,234 365,258 435,274 385,288" fill="none" stroke="#CBD5E1" stroke-width="2.2"></polyline><text x="180" y="24" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="600">2×ISMC 150 COLS · 5 LEVELS</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 10</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Structural &amp; Steel</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">HSR Layout, Bengaluru</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #10</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #10</span>
+                <span class="text-black font-medium">48'-0" (5 Levels)</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Staircase &amp; Balcony Extension
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Structural design and detailing for a 48'-tall external steel emergency staircase and cantilevered/column-supported balcony extension spanning from Basement to Fourth Floor.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(2)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init delay-200 revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><rect x="85" y="42" width="225" height="236" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.5"></rect><line x1="85" y1="100" x2="225" y2="100" stroke="#64748B" stroke-width="1.5"></line><line x1="85" y1="168" x2="210" y2="168" stroke="#64748B" stroke-width="1.5"></line><line x1="210" y1="100" x2="210" y2="278" stroke="#64748B" stroke-width="1.5"></line><rect x="85" y="248" width="125" height="30" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="1.5"></rect><text x="115" y="225" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">LIVING 20'-9"×13'-6"</text><text x="350" y="160" fill="#FFFFFF" font-family="JetBrains Mono" font-size="12" font-weight="600">VASTU PLANNING · G+1</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 09</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Residential &amp; Healthcare</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Sagara, Karnataka</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #09</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #09</span>
+                <span class="text-black font-medium">~1,325 sq ft</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                G+1 Residence: Vastu Planning
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Ground and first floor architectural planning for a proposed G+1 family residence (~1,325 sq ft GF), integrating Vastu spatial principles with open-flow living zones.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(3)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><rect x="125" y="76" width="320" height="198" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.5"></rect><line x1="125" y1="125" x2="445" y2="125" stroke="#FFFFFF" stroke-width="1.8"></line><line x1="125" y1="175" x2="445" y2="175" stroke="#FFFFFF" stroke-width="1.8"></line><line x1="125" y1="225" x2="445" y2="225" stroke="#FFFFFF" stroke-width="1.8"></line><polygon points="125,76 125,52 285,36 445,52 445,76" fill="none" stroke="#FFFFFF" stroke-width="2"></polygon><text x="180" y="155" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">2F: MAJOR OT &amp; PICU</text><text x="180" y="255" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">GF: OPD &amp; TRIAGE</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 08</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Residential &amp; Healthcare</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Mysuru, Karnataka</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #08</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #08</span>
+                <span class="text-black font-medium">Basement + G + 3 Floors</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Hospital Building Documentation
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Comprehensive single-sheet as-existing documentation for a five-level healthcare facility (Basement parking + Ground + 3 Upper Floors, ~17.46 m × 18.3 m floor plate).
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(4)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init delay-100 revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><rect x="155" y="42" width="165" height="196" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"></rect><polyline points="135,75 135,185 155,185" fill="none" stroke="#FFFFFF" stroke-width="2.5"></polyline><polyline points="237,65 237,225 295,225" fill="none" stroke="#CBD5E1" stroke-width="4"></polyline><rect x="125" y="248" width="60" height="30" fill="#334155"></rect><text x="130" y="268" fill="#FFF" font-family="JetBrains Mono" font-size="8">ASSEMBLY</text><text x="350" y="100" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11">FIRE HYDRANT RING</text><text x="350" y="130" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">EGRESS CORRIDOR</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 07</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Fire Safety &amp; MEP</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Gokulam, Mysuru</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #07</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #07</span>
+                <span class="text-black font-medium">1,596.59 sq m</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Hospital Layout &amp; Fire Safety
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Statutory fire protection and building layout package for an existing 1,596.59 sq m hospital across Ground, First, Second, and Terrace levels.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(5)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init delay-200 revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><rect x="65" y="65" width="230" height="175" fill="none" stroke="#475569" stroke-dasharray="6 4"></rect><path d="M95 105 C95 92, 165 92, 165 105 V195 H95 Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"></path><path d="M195 105 C195 92, 265 92, 265 105 V195 H195 Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"></path><polyline points="165,180 345,180 345,135 480,135" fill="none" stroke="#FFFFFF" stroke-width="2.5"></polyline><text x="108" y="152" fill="#FFF" font-family="JetBrains Mono" font-size="10">ETHANOL</text><text x="215" y="152" fill="#FFF" font-family="JetBrains Mono" font-size="10">HSD</text><text x="350" y="180" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">ROSOV VALVE &amp; PUMP</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 06</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Industrial &amp; Process</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Karnataka</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #06</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #06</span>
+                <span class="text-black font-medium">Ethanol &amp; HSD</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Fuel Terminal: P&amp;ID &amp; Fire Layout
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Coordinated engineering drawing package for modifications at an operating petroleum fuel terminal, covering ethanol tank integration, HSD P&amp;IDs, and foam/water fire protection.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(6)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><line x1="70" y1="82" x2="530" y2="82" stroke="#FFFFFF" stroke-width="4"></line><rect x="65" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#FFFFFF"></rect><rect x="185" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#FFFFFF"></rect><rect x="315" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#FFFFFF"></rect><rect x="435" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#94A3B8"></rect><text x="75" y="70" fill="#FFF" font-family="JetBrains Mono" font-size="10">PCC BUSBAR: 415V · 1250A TPN</text><text x="75" y="180" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9">PROCESS DBs</text><text x="195" y="180" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9">MPDB 179kW</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 05</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Fire Safety &amp; MEP</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Mysuru District, Karnataka</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #05</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #05</span>
+                <span class="text-black font-medium">1,364.7 kW + 50 kVA</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Food Factory Power SLD
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                LT power distribution single line diagram for a food processing plant PCC (1,364.7 kW + 50 kVA load), tracing feeders from the 1600 A incomer down to process DBs and lighting.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(7)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init delay-100 revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><rect x="75" y="28" width="450" height="264" rx="6" fill="#1E293B" stroke="#FFFFFF"></rect><rect x="195" y="95" width="255" height="115" fill="none" stroke="#FFFFFF" stroke-width="3"></rect><ellipse cx="122" cy="110" rx="38" ry="18" fill="#F8FAFC"></ellipse><text x="93" y="113" fill="#0A0A0A" font-family="JetBrains Mono" font-size="8" font-weight="700">YOU ARE HERE</text><rect x="215" y="42" width="84" height="18" fill="#475569"></rect><text x="223" y="54" fill="#FFF" font-family="JetBrains Mono" font-size="8">EMERGENCY EXIT</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 04</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Fire Safety &amp; MEP</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Mysuru, Karnataka</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #04</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #04</span>
+                <span class="text-black font-medium">7 A3 Posters</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Factory Emergency Evacuation Posters
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Set of seven A3 emergency exit route posters for an active manufacturing facility, covering all five levels of the Administration Block and two Assembly Shop Floor stations.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(8)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init delay-200 revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><polyline points="50,95 140,78 210,66 300,76 410,94 550,118" fill="none" stroke="#FFFFFF" stroke-width="2.5"></polyline><polyline points="55,275 110,275 155,205 235,245 265,200 395,188 495,252 555,245" fill="none" stroke="#94A3B8" stroke-width="2.2"></polyline><text x="50" y="34" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">ROAD R6 PROFILE (0–175m)</text><text x="50" y="166" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">33 kV MONOPOLE ALIGNMENT (AP 1–7)</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 03</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Survey &amp; Infrastructure</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Goa</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #03</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #03</span>
+                <span class="text-black font-medium">7 Stretches (to 175m)</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Road Works &amp; 33 kV Monopole Survey
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Dual civil infrastructure assignment in Goa comprising chainage-wise reduced level control across seven road stretches (R0 to R18) and angular deviation surveys across AP 1 to AP 7 for a 33 kV line.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(9)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><rect x="130" y="218" width="95" height="50" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.8"></rect><rect x="130" y="168" width="72" height="50" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.8"></rect><rect x="130" y="122" width="42" height="46" fill="#334155" stroke="#FFFFFF" stroke-width="2"></rect><rect x="415" y="68" width="40" height="90" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"></rect><text x="55" y="34" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">STEPPED SSM &amp; PLINTH BEAM</text><text x="335" y="34" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">SHS 100×100 COLUMN BASE</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 02</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Structural &amp; Steel</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Hediyala, Karnataka</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #02</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #02</span>
+                <span class="text-black font-medium">2,687 sq ft</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Villa Foundation &amp; Column Execution
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Single-point site execution of all foundations, plinth beams, and RCC/steel columns for a 2,687 sq ft courtyard villa planned on a 53'-7" × 53'-7" structural grid.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      
+        <article onclick="openProjectModal(10)" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init delay-100 revealed" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10"><svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"></rect><polygon points="70,115 142,72 215,115" fill="none" stroke="#FFFFFF" stroke-width="2.2"></polygon><polygon points="205,115 277,64 350,115" fill="none" stroke="#FFFFFF" stroke-width="2.2"></polygon><rect x="395" y="92" width="135" height="167" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"></rect><text x="95" y="284" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10">M.S. TRUSS SHEDS (TO 146m)</text><text x="395" y="284" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">30 BLOCKS · 5 A0 SHEETS</text></svg></div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project 01</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">Industrial &amp; Process</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">Karnataka (Confidential Facility)</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #01</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #01</span>
+                <span class="text-black font-medium">30 Lettered Blocks</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                Factory As-Built Drawings for DDF
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                Comprehensive building-by-building as-built record of an operating heavy-engineering factory across five A0 sheets, documenting 30 lettered blocks and steel truss sheds up to 146 m.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      </div>
+</div>
+</section>
+<!-- =====================================================================
+         5. PRINCIPAL CREDENTIALS & SIGNATORY ASSURANCE
+    ====================================================================== -->
+<section class="py-20 sm:py-28 bg-[#FFFFFF] border-b border-hairline" id="credentials">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5 space-y-6 reveal-init revealed">
+<span class="font-mono text-xs uppercase tracking-kicker text-text-muted">Principal Engineer</span>
+<h2 class="font-display font-medium text-3xl sm:text-4xl tracking-tight text-black">
+              Rohith Rajkumar Acharya
+            </h2>
+<div class="font-mono text-xs text-text-muted uppercase tracking-wider">
+              B.Tech in Civil Engineering · Consulting Engineer &amp; Builder
+            </div>
+<p class="text-secondary text-sm sm:text-base font-light leading-relaxed">
+              Serving as the authorized signatory and consulting civil engineer for commercial facilities, industrial campuses, and residential projects throughout Karnataka and Goa. Our practice emphasizes uncompromising structural integrity, compliant documentation, and direct execution oversight.
+            </p>
+<div class="pt-4 flex flex-wrap gap-3">
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-hairline font-mono text-[11px] text-black hover:bg-neutral-200 transition-colors">Mysuru Headquartered</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-hairline font-mono text-[11px] text-black hover:bg-neutral-200 transition-colors">Karnataka &amp; Goa Jurisdiction</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-hairline font-mono text-[11px] text-black hover:bg-neutral-200 transition-colors">Signatory Authority</span>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-6 rounded-2xl bg-surface-warm border border-hairline hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-init delay-100 revealed">
+<span class="font-mono text-[10px] uppercase text-text-muted tracking-widest">Discipline 01</span>
+<h4 class="font-display font-semibold text-base text-black mt-2">Steel Sheds &amp; Warehousing</h4>
+<p class="text-xs text-secondary mt-1 font-light leading-relaxed">From 30+ meter spans to mono-slope fabrication schedules and column anchorage design.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-warm border border-hairline hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-init delay-200 revealed">
+<span class="font-mono text-[10px] uppercase text-text-muted tracking-widest">Discipline 02</span>
+<h4 class="font-display font-semibold text-base text-black mt-2">Hospital Fire Licences</h4>
+<p class="text-xs text-secondary mt-1 font-light leading-relaxed">Hydrant ring geometry, bilingual and trilingual egress drawings, and life-safety compliance.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-warm border border-hairline hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-init delay-300 revealed">
+<span class="font-mono text-[10px] uppercase text-text-muted tracking-widest">Discipline 03</span>
+<h4 class="font-display font-semibold text-base text-black mt-2">Industrial Plant P&amp;IDs</h4>
+<p class="text-xs text-secondary mt-1 font-light leading-relaxed">Petroleum fuel terminals, ethanol storage retrofits, ESD safety trips, and LT power SLDs.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-warm border border-hairline hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-init delay-400 revealed">
+<span class="font-mono text-[10px] uppercase text-text-muted tracking-widest">Discipline 04</span>
+<h4 class="font-display font-semibold text-base text-black mt-2">Foundation Execution</h4>
+<p class="text-xs text-secondary mt-1 font-light leading-relaxed">Stepped stone masonry, PCC bed preparation, and precise plinth beam level coordination.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =====================================================================
+         6. CONTACT & DIRECT CONSULTATION
+    ====================================================================== -->
+<section class="py-24 sm:py-32 bg-[#FFFFFF]" id="contact">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Contact Details Column -->
+<div class="lg:col-span-5 space-y-10 reveal-init revealed">
+<div>
+<span class="font-mono text-xs uppercase tracking-kicker text-text-muted">03 / Consultation</span>
+<h2 class="font-display font-medium text-3xl sm:text-5xl tracking-tightHeadline text-black mt-3">
+                Let's discuss your structure.
+              </h2>
+<p class="text-secondary text-base mt-4 font-light leading-relaxed">
+                Connect directly with Rohith Rajkumar Acharya to discuss structural blueprints, statutory factory sets, or upcoming foundation work.
+              </p>
+</div>
+<div class="space-y-4">
+<!-- Phone -->
+<div class="p-5 rounded-2xl bg-surface-warm border border-hairline flex items-center justify-between hover:border-black/30 transition-colors">
+<div class="space-y-1">
+<div class="text-[10px] font-mono uppercase tracking-wider text-text-muted">Direct Mobile</div>
+<a class="text-base font-medium text-black hover:underline" href="tel:+919449399228">+91 9449399228</a>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-white border border-hairline text-xs font-mono text-black hover:bg-neutral-100 transition-colors btn-magnetic" onclick="copyText('+91 9449399228', 'Phone number copied to clipboard')" type="button">
+                  Copy
+                </button>
+</div>
+<!-- Email -->
+<div class="p-5 rounded-2xl bg-surface-warm border border-hairline flex items-center justify-between hover:border-black/30 transition-colors">
+<div class="space-y-1 min-w-0 pr-2">
+<div class="text-[10px] font-mono uppercase tracking-wider text-text-muted">Office Email</div>
+<a class="text-sm font-medium text-black truncate block hover:underline" href="mailto:rajcivilworks.co@gmail.com">rajcivilworks.co@gmail.com</a>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-white border border-hairline text-xs font-mono text-black hover:bg-neutral-100 transition-colors shrink-0 btn-magnetic" onclick="copyText('rajcivilworks.co@gmail.com', 'Email copied to clipboard')" type="button">
+                  Copy
+                </button>
+</div>
+<!-- Office -->
+<div class="p-5 rounded-2xl bg-surface-warm border border-hairline hover:border-black/30 transition-colors">
+<div class="text-[10px] font-mono uppercase tracking-wider text-text-muted">Practice Studio</div>
+<div class="text-sm font-medium text-black mt-1 leading-relaxed">
+                  10th Cross, Mayura Circle, Hebbal 2nd Stage, Mysuru, Karnataka 570016
+                </div>
+</div>
+</div>
+<div class="pt-2">
+<div class="font-mono text-xs text-text-muted">
+                RESPONSE TIME: Within 24 business hours for all project reviews.
+              </div>
+</div>
+</div>
+<!-- Squarespace Editorial Inquiry Form -->
+<div class="lg:col-span-7 reveal-init delay-200 revealed">
+<form class="bg-surface-warm border border-hairline rounded-3xl p-8 sm:p-12 space-y-6 hover:shadow-xl transition-shadow duration-500" id="inquiry-form">
+<div>
+<h3 class="font-display font-medium text-2xl text-black">Start a Conversation</h3>
+<p class="text-sm text-secondary font-light mt-1">Submit your site parameters or drawing requirements below.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+<div>
+<label class="block font-mono text-[11px] uppercase tracking-wider text-text-muted mb-2">Name / Firm *</label>
+<input class="w-full px-4 py-3.5 rounded-xl bg-white border border-hairline text-sm text-black placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all" id="client-name" placeholder="e.g. Ar. Ananya Sharma" required="" type="text">
+</div>
+<div>
+<label class="block font-mono text-[11px] uppercase tracking-wider text-text-muted mb-2">Contact Number or Email *</label>
+<input class="w-full px-4 py-3.5 rounded-xl bg-white border border-hairline text-sm text-black placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all" id="client-contact" placeholder="+91 98XXX XXXXX" required="" type="text">
+</div>
+</div>
+<div>
+<label class="block font-mono text-[11px] uppercase tracking-wider text-text-muted mb-2">Primary Scope / Discipline</label>
+<select class="w-full px-4 py-3.5 rounded-xl bg-white border border-hairline text-sm text-black focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all" id="project-discipline">
+<option value="Structural Steel &amp; Warehouse Detailing">Structural Steel &amp; Warehouse Detailing</option>
+<option value="Foundation &amp; Column Site Execution">Foundation &amp; Column Site Execution</option>
+<option value="Residential / Commercial Planning">Residential / Commercial Architectural Planning</option>
+<option value="Industrial As-Built &amp; DDF Approval">Industrial As-Built Drawings &amp; DDF Approval</option>
+<option value="Fire Safety &amp; Evacuation Route Planning">Hospital Fire Safety &amp; Evacuation Planning</option>
+<option value="Electrical SLD / Process P&amp;ID">Electrical SLD &amp; Process P&amp;ID</option>
+<option value="Civil Survey &amp; Road Level Control">Civil Survey &amp; Road Level Control</option>
+</select>
+</div>
+<div>
+<label class="block font-mono text-[11px] uppercase tracking-wider text-text-muted mb-2">Project Brief &amp; Dimensions *</label>
+<textarea class="w-full px-4 py-3.5 rounded-xl bg-white border border-hairline text-sm text-black placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all" id="project-brief" placeholder="Site footprint, span requirements, location, target execution timeline..." required="" rows="4"></textarea>
+</div>
+<button class="w-full sm:w-auto px-10 py-4 rounded-full bg-black text-white text-xs font-mono uppercase tracking-wider hover:bg-neutral-800 transition-all flex items-center justify-center gap-3 btn-magnetic btn-arrow-nudge" type="submit">
+<span>Submit Project Inquiry</span>
+<svg class="w-4 h-4 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- =====================================================================
+       7. EDITORIAL MINIMAL FOOTER
+  ====================================================================== -->
+<footer class="bg-obsidian text-neutral-400 py-16 sm:py-24 border-t border-border-dark">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-neutral-800">
+<div class="md:col-span-6 space-y-4">
+<div class="font-display font-medium text-xl text-white tracking-tight">
+            RAJ CIVIL WORKS
+          </div>
+<p class="text-sm text-neutral-400 font-light max-w-sm">
+            Civil &amp; structural engineering consultancy, detailed steel drafting, and turnkey foundation execution headquartered in Mysuru, Karnataka.
+          </p>
+</div>
+<div class="md:col-span-3 space-y-3">
+<div class="font-mono text-xs uppercase tracking-wider text-white">Navigation</div>
+<ul class="space-y-2 text-xs">
+<li><a class="hover:text-white transition-colors" href="#top">Top of Page</a></li>
+<li><a class="hover:text-white transition-colors" href="#practice">Practice &amp; Disciplines</a></li>
+<li><a class="hover:text-white transition-colors" href="#works">Archive (Projects 11–01)</a></li>
+<li><a class="hover:text-white transition-colors" href="#credentials">Credentials &amp; Signatory</a></li>
+<li><a class="hover:text-white transition-colors" href="#contact">Direct Contact</a></li>
+</ul>
+</div>
+<div class="md:col-span-3 space-y-3">
+<div class="font-mono text-xs uppercase tracking-wider text-white">Direct Line</div>
+<div class="font-mono text-xs text-neutral-400">+91 9449399228</div>
+<div class="font-mono text-xs text-neutral-400">rajcivilworks.co@gmail.com</div>
+<div class="font-mono text-xs text-neutral-400 pt-2">Mysuru 570016, India</div>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-neutral-500 gap-4">
+<div>© 2026 RAJ CIVIL WORKS · Rohith Rajkumar Acharya, B.Tech (Civil)</div>
+<div class="text-[11px] uppercase tracking-wider">Consulting · Design · Construction</div>
+</div>
+</div>
+</footer>
+<!-- =====================================================================
+       8. PROJECT DOSSIER MODAL (SQUARESPACE GALLERY STYLE)
+  ====================================================================== -->
+<div aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/80 backdrop-blur-md transition-opacity duration-300" id="project-modal" role="dialog">
+<div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl border border-hairline shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform scale-95 opacity-0" id="modal-container">
+<!-- Modal Top Bar -->
+<div class="px-6 py-4 border-b border-hairline flex items-center justify-between shrink-0 bg-white">
+<div class="flex items-center gap-3">
+<span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black text-white" id="modal-badge">PROJECT 11</span>
+<span class="font-mono text-xs text-text-muted uppercase" id="modal-category-label">Structural</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Previous project" class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs font-mono hover:bg-surface-container-low transition-all hover:scale-105 active:scale-95" id="modal-prev-btn" type="button">←</button>
+<button aria-label="Next project" class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs font-mono hover:bg-surface-container-low transition-all hover:scale-105 active:scale-95" id="modal-next-btn" type="button">→</button>
+<button aria-label="Close modal" class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-xs font-mono hover:bg-neutral-800 transition-all hover:scale-105 active:scale-95 ml-2" id="modal-close-btn" type="button">✕</button>
+</div>
+</div>
+<!-- Modal Scrollable Content with smooth transition between items -->
+<div class="p-6 sm:p-8 overflow-y-auto space-y-6 transition-all duration-200" id="modal-body">
+<!-- Rendered by JS -->
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3 rounded-full bg-black text-white text-xs font-mono shadow-2xl border border-neutral-700 animate-in fade-in slide-in-from-bottom-2" id="toast">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span id="toast-msg">Copied</span>
+</div>
+<!-- Data & Application Logic -->
+<script>
+    const PROJECTS = [
+      {
+        num: "11",
+        id: "project-11",
+        title: "Steel Warehouse Shed, Jigani",
+        subtitle: "Mono-Slope Structural Steel Warehouse Design & Detailing",
+        location: "Jigani, Bengaluru",
+        dateStatus: "25 October 2026 · Proposed",
+        client: "Private Client (Confidential)",
+        category: "structural",
+        categoryLabel: "Structural & Steel",
+        role: "Structural design, framing detailing, cross-sections & pedestals",
+        summary: "Structural design and detailing of a proposed 3,865 sq ft mono-slope steel warehouse shed (32'-9\" c/c span × 118' length) engineered with tubular hollow-section trusses, SHS columns, and M25 RCC pedestals.",
+        keyMetrics: [
+          { label: "Footprint", value: "3,865 sq ft" },
+          { label: "Roof Slope", value: "6° Mono-Slope" },
+          { label: "Design Codes", value: "IS 800 · IS 456" }
+        ],
+        specs: [
+          ["Columns", "SHS 132 × 132 × 3.2 mm square hollow pipes (two rows of seven)"],
+          ["Eave Heights", "20'-0\" high side; 16'-4\" low side"],
+          ["Roof System", "6° mono-slope; 0.45 mm TCT pre-painted Galvalume sheeting"],
+          ["Truss Chords", "60 × 40 × 2 mm hollow chords; SHS 30 × 30 × 1.6 mm webs"],
+          ["Purlins", "RHS 60 × 40 purlins ≤ 1200 mm c/c with ISMB 125 longitudinal girders"],
+          ["Base Plates", "11\" × 18\" × 16 mm plates on 50 mm non-shrink grout; 4×16 mm L-bolts"]
+        ],
+        highlights: [
+          "Drainage-led 6° single-slope roof profile simplifies truss fabrication.",
+          "ISMB 125 longitudinal eaves girders carry intermediate roof trusses.",
+          "Coordinated base plate, anchor bolt, and RCC pedestal margin detailing."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><line x1="40" y1="275" x2="560" y2="275" stroke="#475569" stroke-width="1.5"/><rect x="92" y="266" width="36" height="18" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"/><rect x="472" y="266" width="36" height="18" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"/><rect x="106" y="68" width="8" height="198" fill="#FFFFFF"/><rect x="486" y="108" width="8" height="158" fill="#FFFFFF"/><line x1="90" y1="54" x2="512" y2="98" stroke="#FFFFFF" stroke-width="3"/><line x1="110" y1="68" x2="490" y2="108" stroke="#94A3B8" stroke-width="2"/><line x1="110" y1="84" x2="490" y2="122" stroke="#94A3B8" stroke-width="2"/><polyline points="110,84 110,68 173,90 173,75 236,96 236,81 300,102 300,88 363,109 363,95 426,115 426,101 490,122 490,108" fill="none" stroke="#CBD5E1" stroke-width="1.4"/><text x="180" y="42" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="600">6° MONO-SLOPE GALVALUME ROOF</text><text x="230" y="295" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">SPAN: 32'-9" C/C</text></svg>`
+      },
+      {
+        num: "10",
+        id: "project-10",
+        title: "Staircase & Balcony Extension",
+        subtitle: "Five-Level Structural Steel Egress & Balcony Addition",
+        location: "HSR Layout, Bengaluru",
+        dateStatus: "28 October 2026 · Proposed",
+        client: "Private Client (Confidential)",
+        category: "structural",
+        categoryLabel: "Structural & Steel",
+        role: "Structural drawings: staircase & balcony plans/sections & connections",
+        summary: "Structural design and detailing for a 48'-tall external steel emergency staircase and cantilevered/column-supported balcony extension spanning from Basement to Fourth Floor.",
+        keyMetrics: [
+          { label: "Height", value: "48'-0\" (5 Levels)" },
+          { label: "Steel Sections", value: "2×ISMC 150 & 200" },
+          { label: "RCC Footings", value: "M20 / Fe500" }
+        ],
+        specs: [
+          ["Levels", "Basement to GF: 8'; GF to 4F: 10' per floor (48' total)"],
+          ["Columns", "Built-up pairs of ISMC 150 channels"],
+          ["Stair Flights", "Two flights per floor with mid-landing; ISMC 200 stringers"],
+          ["Anchorage", "12 mm MS base plate with 4 nos. 16 mm dia. anchor bolts to RCC beam"]
+        ],
+        highlights: [
+          "Hybrid support combining external steel columns with anchors into existing RCC frame.",
+          "Repetitive modular geometry optimizes workshop fabrication and rapid site erection."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><rect x="60" y="36" width="120" height="252" fill="#1E293B" stroke="#475569" stroke-width="1.5"/><line x1="184" y1="36" x2="184" y2="288" stroke="#94A3B8" stroke-width="2"/><line x1="360" y1="36" x2="360" y2="288" stroke="#94A3B8" stroke-width="2"/><g stroke="#FFFFFF" stroke-width="2.5"><line x1="180" y1="48" x2="365" y2="48"/><line x1="180" y1="102" x2="365" y2="102"/><line x1="180" y1="156" x2="365" y2="156"/><line x1="180" y1="210" x2="365" y2="210"/><line x1="180" y1="258" x2="365" y2="258"/></g><polyline points="365,48 455,75 365,102 455,129 365,156 455,183 365,210 455,234 365,258 435,274 385,288" fill="none" stroke="#CBD5E1" stroke-width="2.2"/><text x="180" y="24" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="600">2×ISMC 150 COLS · 5 LEVELS</text></svg>`
+      },
+      {
+        num: "09",
+        id: "project-09",
+        title: "G+1 Residence: Vastu Planning",
+        subtitle: "Two-Storey Residential Architectural Planning & Drafting",
+        location: "Sagara, Karnataka",
+        dateStatus: "Proposed Residence",
+        client: "Private Client (Confidential)",
+        category: "buildings",
+        categoryLabel: "Residential & Healthcare",
+        role: "Architectural floor planning, Vastu spatial zoning, furniture layout",
+        summary: "Ground and first floor architectural planning for a proposed G+1 family residence (~1,325 sq ft GF), integrating Vastu spatial principles with open-flow living zones.",
+        keyMetrics: [
+          { label: "Ground Floor", value: "~1,325 sq ft" },
+          { label: "Configuration", value: "3 BHK + 2 Living" },
+          { label: "Orientation", value: "North-Facing Entry" }
+        ],
+        specs: [
+          ["Living & Dining", "Living 20'-9\" × 13'-6\"; Dining 10'-6\" × 11'-6\"; Sit-Out 21'-8\" × 4'-4\""],
+          ["Rooms", "Master Bed 16' × 11' (SW); Bed 2 16' × 11' (NW); Pooja (NE)"],
+          ["Kitchen", "Kitchen 12'-6\" × 8'-7\" (SE/East); Utility 14'-4\" × 7'-6\""]
+        ],
+        highlights: [
+          "Strict Vastu compliance: North entry, NE Pooja, SW Master Suite, and SE kitchen.",
+          "Open-flow plan paired with built-in window seating and functional utility spaces."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><rect x="85" y="42" width="225" height="236" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.5"/><line x1="85" y1="100" x2="225" y2="100" stroke="#64748B" stroke-width="1.5"/><line x1="85" y1="168" x2="210" y2="168" stroke="#64748B" stroke-width="1.5"/><line x1="210" y1="100" x2="210" y2="278" stroke="#64748B" stroke-width="1.5"/><rect x="85" y="248" width="125" height="30" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="1.5"/><text x="115" y="225" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">LIVING 20'-9"×13'-6"</text><text x="350" y="160" fill="#FFFFFF" font-family="JetBrains Mono" font-size="12" font-weight="600">VASTU PLANNING · G+1</text></svg>`
+      },
+      {
+        num: "08",
+        id: "project-08",
+        title: "Hospital Building Documentation",
+        subtitle: "Multi-Storey Clinical Facility As-Existing Architectural & Structural Set",
+        location: "Mysuru, Karnataka",
+        dateStatus: "Existing Hospital · Engineer Signatory",
+        client: "Healthcare Facility (Confidential)",
+        category: "buildings",
+        categoryLabel: "Residential & Healthcare",
+        role: "Engineer signatory on existing building plan (site plan, 5 floor plans, elevation)",
+        summary: "Comprehensive single-sheet as-existing documentation for a five-level healthcare facility (Basement parking + Ground + 3 Upper Floors, ~17.46 m × 18.3 m floor plate).",
+        keyMetrics: [
+          { label: "Configuration", value: "Basement + G + 3 Floors" },
+          { label: "Floor Plate", value: "17.46 m × 18.30 m" },
+          { label: "Critical Care", value: "OT · PICU · Blood Bank" }
+        ],
+        specs: [
+          ["Floors", "Basement parking; GF OPD; 1F Inpatient; 2F Major OT/PICU; 3F Blood Bank"],
+          ["Structure", "RCC frame with M.S. truss roof superstructure over terrace"]
+        ],
+        highlights: [
+          "Consolidated single-sheet submission record including site plan and 5 level plans.",
+          "Signed and certified by Rohith Rajkumar Acharya for statutory clinical licensing."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><rect x="125" y="76" width="320" height="198" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.5"/><line x1="125" y1="125" x2="445" y2="125" stroke="#FFFFFF" stroke-width="1.8"/><line x1="125" y1="175" x2="445" y2="175" stroke="#FFFFFF" stroke-width="1.8"/><line x1="125" y1="225" x2="445" y2="225" stroke="#FFFFFF" stroke-width="1.8"/><polygon points="125,76 125,52 285,36 445,52 445,76" fill="none" stroke="#FFFFFF" stroke-width="2"/><text x="180" y="155" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">2F: MAJOR OT &amp; PICU</text><text x="180" y="255" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">GF: OPD &amp; TRIAGE</text></svg>`
+      },
+      {
+        num: "07",
+        id: "project-07",
+        title: "Hospital Layout & Fire Safety",
+        subtitle: "Fire Department Licence Hydrant Layout & Trilingual Evacuation Maps",
+        location: "Gokulam, Mysuru",
+        dateStatus: "Statutory Fire Licence Submission",
+        client: "Healthcare Facility (Confidential)",
+        category: "safety-mep",
+        categoryLabel: "Fire Safety & MEP",
+        role: "Fire hydrant layout, trilingual evacuation route maps & building documentation",
+        summary: "Statutory fire protection and building layout package for an existing 1,596.59 sq m hospital across Ground, First, Second, and Terrace levels.",
+        keyMetrics: [
+          { label: "Total Built-Up", value: "1,596.59 sq m" },
+          { label: "Configuration", value: "G+2+Terrace" },
+          { label: "Languages", value: "Trilingual Posters" }
+        ],
+        specs: [
+          ["Fire Protection", "Single & 2-way hydrants, hose reels, sprinklers, fire alarm panels"],
+          ["Evacuation", "Trilingual (Kannada, English, Hindi) floor-wise posters with safe assembly point"]
+        ],
+        highlights: [
+          "Integrates medical ward zoning with unobstructed staircase and ramp egress corridors.",
+          "Complete hydrant ring piping and external hookup mapped for fire department approval."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><rect x="155" y="42" width="165" height="196" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/><polyline points="135,75 135,185 155,185" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><polyline points="237,65 237,225 295,225" fill="none" stroke="#CBD5E1" stroke-width="4"/><rect x="125" y="248" width="60" height="30" fill="#334155"/><text x="130" y="268" fill="#FFF" font-family="JetBrains Mono" font-size="8">ASSEMBLY</text><text x="350" y="100" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11">FIRE HYDRANT RING</text><text x="350" y="130" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">EGRESS CORRIDOR</text></svg>`
+      },
+      {
+        num: "06",
+        id: "project-06",
+        title: "Fuel Terminal: P&ID & Fire Layout",
+        subtitle: "Ethanol & HSD Storage Modification P&IDs and Foam/Hydrant Layout",
+        location: "Karnataka",
+        dateStatus: "Operating Fuel Terminal",
+        client: "Petroleum Company (Confidential)",
+        category: "industrial",
+        categoryLabel: "Industrial & Process",
+        role: "Process P&IDs, terminal layout & fire protection layout drawings",
+        summary: "Coordinated engineering drawing package for modifications at an operating petroleum fuel terminal, covering ethanol tank integration, HSD P&IDs, and foam/water fire protection.",
+        keyMetrics: [
+          { label: "Hydrocarbons", value: "Ethanol & HSD" },
+          { label: "Control Logic", value: "Redundant ESD Trips" },
+          { label: "Fire Safety", value: "Foam / Hydrant Ring" }
+        ],
+        specs: [
+          ["Tanks", "New ethanol storage tank modification; HSD receipt & transfer pump headers"],
+          ["Safety", "ROSOV shut-off valves, dual level transmitters, and PLC automated trips"]
+        ],
+        highlights: [
+          "High-level overfill protection interlocked directly to pump trips and valve closure.",
+          "Clear dyke containment walls and foam solution distribution lines."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><rect x="65" y="65" width="230" height="175" fill="none" stroke="#475569" stroke-dasharray="6 4"/><path d="M95 105 C95 92, 165 92, 165 105 V195 H95 Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/><path d="M195 105 C195 92, 265 92, 265 105 V195 H195 Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/><polyline points="165,180 345,180 345,135 480,135" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><text x="108" y="152" fill="#FFF" font-family="JetBrains Mono" font-size="10">ETHANOL</text><text x="215" y="152" fill="#FFF" font-family="JetBrains Mono" font-size="10">HSD</text><text x="350" y="180" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">ROSOV VALVE &amp; PUMP</text></svg>`
+      },
+      {
+        num: "05",
+        id: "project-05",
+        title: "Food Factory Power SLD",
+        subtitle: "1,364.7 kW LT Power Control Centre Single Line Diagram",
+        location: "Mysuru District, Karnataka",
+        dateStatus: "15 May 2026 · Ready-to-Eat Plant",
+        client: "Food Manufacturing Company",
+        category: "safety-mep",
+        categoryLabel: "Fire Safety & MEP",
+        role: "LT electrical single line diagram (SLD) for block PCC & downstream boards",
+        summary: "LT power distribution single line diagram for a food processing plant PCC (1,364.7 kW + 50 kVA load), tracing feeders from the 1600 A incomer down to process DBs and lighting.",
+        keyMetrics: [
+          { label: "Total Load", value: "1,364.7 kW + 50 kVA" },
+          { label: "Main Incomer", value: "1600 A (65 kA)" },
+          { label: "Busbar Rating", value: "1250 A TPN (50 kA)" }
+        ],
+        specs: [
+          ["Main Busbar", "415 V, 1250 A TPN, 50 kA aluminium busbar"],
+          ["Downstream", "MPDB-1 (179 kW), Process DBs 1–8 (485 kW), SLDB lighting (76 kW), UPS 50 kVA"]
+        ],
+        highlights: [
+          "Clear source-to-destination feeder hierarchy with multifunction metering and LOTO safety.",
+          "Dedicated 50 kVA UPS and independent 18.1 kW emergency lighting distribution."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><line x1="70" y1="82" x2="530" y2="82" stroke="#FFFFFF" stroke-width="4"/><rect x="65" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#FFFFFF"/><rect x="185" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#FFFFFF"/><rect x="315" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#FFFFFF"/><rect x="435" y="145" width="100" height="58" rx="4" fill="#1E293B" stroke="#94A3B8"/><text x="75" y="70" fill="#FFF" font-family="JetBrains Mono" font-size="10">PCC BUSBAR: 415V · 1250A TPN</text><text x="75" y="180" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9">PROCESS DBs</text><text x="195" y="180" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9">MPDB 179kW</text></svg>`
+      },
+      {
+        num: "04",
+        id: "project-04",
+        title: "Factory Emergency Evacuation Posters",
+        subtitle: "Seven Trilingual Campus Exit Route Maps (Admin Block & Shop Floor)",
+        location: "Mysuru, Karnataka",
+        dateStatus: "Industrial Manufacturing Campus",
+        client: "Industrial Company (Confidential)",
+        category: "safety-mep",
+        categoryLabel: "Fire Safety & MEP",
+        role: "Emergency evacuation poster drafting & safety wayfinding layout",
+        summary: "Set of seven A3 emergency exit route posters for an active manufacturing facility, covering all five levels of the Administration Block and two Assembly Shop Floor stations.",
+        keyMetrics: [
+          { label: "Drawing Set", value: "7 A3 Posters" },
+          { label: "Campus Scope", value: "Admin + Shop Floor" },
+          { label: "Signage", value: "Trilingual Kannada/Eng/Hin" }
+        ],
+        specs: [
+          ["Coverage", "Basement parking through 3rd Floor Admin + 2 Shop Floor stations"],
+          ["Signage", "Trilingual instructions in Kannada, English, and Hindi"]
+        ],
+        highlights: [
+          "Consistent layout across all seven posters ensuring instant emergency orientation.",
+          "Clear 'You are here' locator and dedicated muster point routing."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><rect x="75" y="28" width="450" height="264" rx="6" fill="#1E293B" stroke="#FFFFFF"/><rect x="195" y="95" width="255" height="115" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="122" cy="110" rx="38" ry="18" fill="#F8FAFC"/><text x="93" y="113" fill="#0A0A0A" font-family="JetBrains Mono" font-size="8" font-weight="700">YOU ARE HERE</text><rect x="215" y="42" width="84" height="18" fill="#475569"/><text x="223" y="54" fill="#FFF" font-family="JetBrains Mono" font-size="8">EMERGENCY EXIT</text></svg>`
+      },
+      {
+        num: "03",
+        id: "project-03",
+        title: "Road Works & 33 kV Monopole Survey",
+        subtitle: "Seven-Stretch Road Level Control & 33 kV Angular Deviation Survey",
+        location: "Goa",
+        dateStatus: "Site Execution & Utility Survey",
+        client: "Private Client (Confidential)",
+        category: "survey",
+        categoryLabel: "Survey & Infrastructure",
+        role: "Site execution of road design (Part A); angular deviation survey for 33 kV line (Part B)",
+        summary: "Dual civil infrastructure assignment in Goa comprising chainage-wise reduced level control across seven road stretches (R0 to R18) and angular deviation surveys across AP 1 to AP 7 for a 33 kV line.",
+        keyMetrics: [
+          { label: "Road Network", value: "7 Stretches (to 175m)" },
+          { label: "Deviation Points", value: "7 Angle Points (AP1–7)" },
+          { label: "Survey Grid", value: "10m Chainage Intervals" }
+        ],
+        specs: [
+          ["Road Levels", "Stage-wise RL tracking before work, on WBM, and on finished BBM top"],
+          ["Monopole Shift", "Angle of deviation and cross-arm clearance verification for double-circuit 33 kV line"]
+        ],
+        highlights: [
+          "Precise height-of-instrument levelling for pavement thickness and quantity billing.",
+          "Conductor clearance and cross-arm angle geometry plotted with exact offsets."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><polyline points="50,95 140,78 210,66 300,76 410,94 550,118" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><polyline points="55,275 110,275 155,205 235,245 265,200 395,188 495,252 555,245" fill="none" stroke="#94A3B8" stroke-width="2.2"/><text x="50" y="34" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">ROAD R6 PROFILE (0–175m)</text><text x="50" y="166" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">33 kV MONOPOLE ALIGNMENT (AP 1–7)</text></svg>`
+      },
+      {
+        num: "02",
+        id: "project-02",
+        title: "Villa Foundation & Column Execution",
+        subtitle: "Stepped Stone Masonry Substructure & RCC/Steel Column Site Execution",
+        location: "Hediyala, Karnataka",
+        dateStatus: "5 May 2025 · Executed on Site",
+        client: "Private Client (Confidential)",
+        category: "structural",
+        categoryLabel: "Structural & Steel",
+        role: "All foundation work and single-point site execution of foundations & columns",
+        summary: "Single-point site execution of all foundations, plinth beams, and RCC/steel columns for a 2,687 sq ft courtyard villa planned on a 53'-7\" × 53'-7\" structural grid.",
+        keyMetrics: [
+          { label: "Built-Up Footprint", value: "2,687 sq ft" },
+          { label: "Substructure", value: "Stepped SSM + PCC" },
+          { label: "Structural Framing", value: "28 RCC + SHS SC1" }
+        ],
+        specs: [
+          ["Substructure", "4\" PCC (1:4:8) at -1'-6\"; stepped SSM foundation (2' lower & 1'-6\" upper steps)"],
+          ["Beams & Columns", "Continuous 9\" × 18\" plinth beams; 28 RCC columns + SHS 100×100×6 steel column"]
+        ],
+        highlights: [
+          "Single-point responsibility establishing true datum (+4'-0\" plinth) and grid geometry.",
+          "Pre-concreting alignment and casting of steel column anchor lugs into plinth beams."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><rect x="130" y="218" width="95" height="50" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.8"/><rect x="130" y="168" width="72" height="50" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.8"/><rect x="130" y="122" width="42" height="46" fill="#334155" stroke="#FFFFFF" stroke-width="2"/><rect x="415" y="68" width="40" height="90" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/><text x="55" y="34" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">STEPPED SSM &amp; PLINTH BEAM</text><text x="335" y="34" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">SHS 100×100 COLUMN BASE</text></svg>`
+      },
+      {
+        num: "01",
+        id: "project-01",
+        title: "Factory As-Built Drawings for DDF",
+        subtitle: "Five-Sheet A0 Industrial Campus & Heavy-Engineering Machinery Record",
+        location: "Karnataka (Confidential Facility)",
+        dateStatus: "August 2020 · Statutory Submission",
+        client: "Heavy-Engineering Manufacturer",
+        category: "industrial",
+        categoryLabel: "Industrial & Process",
+        role: "Preparation of five A0 as-built architectural/structural & plant layout sheets",
+        summary: "Comprehensive building-by-building as-built record of an operating heavy-engineering factory across five A0 sheets, documenting 30 lettered blocks and steel truss sheds up to 146 m.",
+        keyMetrics: [
+          { label: "Campus Scope", value: "30 Lettered Blocks" },
+          { label: "Max Shed Span", value: "Up to 146m L × 15.7m H" },
+          { label: "Dossier Format", value: "5 A0 Sheets (1:100/200)" }
+        ],
+        specs: [
+          ["Structures", "Single & multi-span M.S. truss sheds, 1–3 storey RCC blocks over SSM foundations"],
+          ["Plant Schedules", "Machinery schedules, overhead cranes, substation, and statutory safety facilities"]
+        ],
+        highlights: [
+          "Block-wise letter referencing linking every floor plan, elevation, section, and machinery entry.",
+          "Approved statutory record accepted for Department of Factories (DDF) licensing."
+        ],
+        svgDiagram: `<svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="320" fill="#0C0E12"/><polygon points="70,115 142,72 215,115" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><polygon points="205,115 277,64 350,115" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><rect x="395" y="92" width="135" height="167" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/><text x="95" y="284" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10">M.S. TRUSS SHEDS (TO 146m)</text><text x="395" y="284" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">30 BLOCKS · 5 A0 SHEETS</text></svg>`
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projects-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("project-modal");
+    const modalContainer = document.getElementById("modal-container");
+    const modalBody = document.getElementById("modal-body");
+    const modalBadge = document.getElementById("modal-badge");
+    const modalCategoryLabel = document.getElementById("modal-category-label");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const modalPrevBtn = document.getElementById("modal-prev-btn");
+    const modalNextBtn = document.getElementById("modal-next-btn");
+
+    let currentFilter = "all";
+    let filteredProjects = [...PROJECTS];
+    let currentModalIndex = 0;
+
+    function renderProjects(filter = "all") {
+      currentFilter = filter;
+      filteredProjects = filter === "all" ? [...PROJECTS] : PROJECTS.filter((p) => p.category === filter);
+      
+      projectsGrid.innerHTML = filteredProjects.map((p, index) => {
+        const staggerClass = index % 3 === 1 ? 'delay-100' : index % 3 === 2 ? 'delay-200' : '';
+        return `
+        <article onclick="openProjectModal(${index})" class="blueprint-card group flex flex-col bg-[#FFFFFF] rounded-3xl border border-hairline overflow-hidden cursor-pointer reveal-init ${staggerClass}" role="button" tabindex="0">
+          
+          <!-- Blueprint / CAD Art Specimen Viewport -->
+          <div class="h-56 bg-obsidian overflow-hidden relative border-b border-hairline p-4 flex items-center justify-center">
+            <div class="blueprint-scan-line"></div>
+            <div class="cad-preview w-full h-full relative z-10">${p.svgDiagram}</div>
+            
+            <div class="absolute top-4 left-4 z-20">
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-black tracking-wider uppercase shadow-sm">Project ${p.num}</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-black/80 text-white/90 border border-neutral-700 backdrop-blur-sm">${p.categoryLabel}</span>
+            </div>
+            <div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+              <span class="font-mono text-[10px] text-white/60 tracking-wider">${p.location}</span>
+            </div>
+            <div class="absolute bottom-3 right-4 z-20">
+              <span class="font-mono text-[9px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded coord-badge border border-emerald-400/20">CAD SPEC #${p.num}</span>
+            </div>
+          </div>
+
+          <!-- Editorial Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <span>Dossier #${p.num}</span>
+                <span class="text-black font-medium">${p.keyMetrics[0].value}</span>
+              </div>
+              <h3 class="font-display font-medium text-lg sm:text-xl text-black group-hover:text-neutral-600 transition-colors leading-snug">
+                ${p.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-secondary mt-3 line-clamp-2 font-light leading-relaxed">
+                ${p.summary}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="font-mono text-[11px] text-black font-medium tracking-tight">View Dossier Specs</span>
+              <span class="card-arrow-circle w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-xs">→</span>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+
+      observeScrollElements();
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("bg-black", "text-white");
+          b.classList.add("bg-white", "text-secondary", "border", "border-hairline");
+        });
+        btn.classList.remove("bg-white", "text-secondary", "border", "border-hairline");
+        btn.classList.add("bg-black", "text-white");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    function openProjectModal(index) {
+      currentModalIndex = index;
+      const p = filteredProjects[index];
+      if (!p) return;
+      modalBadge.textContent = `PROJECT ${p.num} OF 11`;
+      modalCategoryLabel.textContent = `${p.categoryLabel} · ${p.location}`;
+      
+      // Animate modal contents with subtle fade
+      modalBody.style.opacity = '0';
+      modalBody.style.transform = 'translateY(12px)';
+
+      setTimeout(() => {
+        modalBody.innerHTML = `
+          <div>
+            <div class="font-mono text-xs text-text-muted uppercase tracking-wider">${p.dateStatus}</div>
+            <h2 class="font-display font-medium text-2xl sm:text-3xl text-black mt-1 tracking-tight">${p.title}</h2>
+            <p class="font-mono text-xs text-secondary mt-1">${p.subtitle}</p>
+            <p class="text-sm text-secondary mt-3 font-light leading-relaxed">${p.summary}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${p.keyMetrics.map(m => `
+              <div class="p-3.5 rounded-2xl bg-surface-warm border border-hairline">
+                <div class="font-mono text-[10px] uppercase text-text-muted tracking-wider">${m.label}</div>
+                <div class="font-mono text-sm font-semibold text-black mt-1">${m.value}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-hairline bg-obsidian h-64 sm:h-72 p-4 flex items-center justify-center relative">
+            <div class="blueprint-scan-line"></div>
+            <div class="w-full h-full relative z-10">${p.svgDiagram}</div>
+            <span class="absolute bottom-2.5 right-3.5 font-mono text-[9px] text-emerald-400 bg-black/60 px-2 py-0.5 rounded border border-emerald-400/20">LIVE BLUEPRINT VERIFICATION</span>
+          </div>
+
+          <div>
+            <h4 class="font-display font-medium text-sm text-black mb-3">Technical Specifications</h4>
+            <div class="rounded-2xl border border-hairline overflow-hidden bg-white">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <tbody class="divide-y divide-hairline">
+                  ${p.specs.map(([k, v]) => `
+                    <tr>
+                      <th class="p-3.5 font-mono text-[11px] text-text-muted bg-surface-warm w-1/3 font-normal uppercase tracking-wider">${k}</th>
+                      <td class="p-3.5 text-black font-light">${v}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-surface-warm border border-hairline space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-black font-semibold">Key Architectural Highlights</div>
+            <ul class="text-xs text-secondary space-y-1.5 list-disc list-inside font-light">
+              ${p.highlights.map(h => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="pt-2">
+            <button type="button" onclick="inquireAboutProject('${p.title.replace(/'/g, "\\'")}')" class="w-full py-4 rounded-full bg-black text-white text-xs font-mono uppercase tracking-wider hover:bg-neutral-800 transition-all flex items-center justify-center gap-2 btn-magnetic btn-arrow-nudge">
+              <span>Inquire About Similar Scope</span>
+              <svg class="w-4 h-4 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        `;
+        modalBody.style.opacity = '1';
+        modalBody.style.transform = 'translateY(0)';
+      }, 100);
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      requestAnimationFrame(() => {
+        modalContainer.classList.remove("scale-95", "opacity-0");
+        modalContainer.classList.add("scale-100", "opacity-100");
+      });
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      modalContainer.classList.remove("scale-100", "opacity-100");
+      modalContainer.classList.add("scale-95", "opacity-0");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }, 250);
+    }
+
+    modalCloseBtn.addEventListener("click", closeProjectModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeProjectModal(); });
+    modalPrevBtn.addEventListener("click", () => {
+      const prev = (currentModalIndex - 1 + filteredProjects.length) % filteredProjects.length;
+      openProjectModal(prev);
+    });
+    modalNextBtn.addEventListener("click", () => {
+      const next = (currentModalIndex + 1) % filteredProjects.length;
+      openProjectModal(next);
+    });
+
+    function inquireAboutProject(title) {
+      closeProjectModal();
+      const brief = document.getElementById("project-brief");
+      brief.value = `Hello Rohith, inquiring regarding specifications for "${title}".`;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => brief.focus(), 500);
+    }
+
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    function copyText(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(msg); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.remove("hidden");
+      t.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add("hidden");
+        t.classList.remove("flex");
+      }, 3000);
+    }
+
+    document.getElementById("inquiry-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      showToast("Inquiry submitted to RAJ CIVIL WORKS");
+      this.reset();
+    });
+
+    // IntersectionObserver for Editorial Scroll Reveals
+    function observeScrollElements() {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      });
+
+      document.querySelectorAll(".reveal-init:not(.revealed)").forEach(el => observer.observe(el));
+    }
+
+    // Header subtle shadow and shrink on scroll
+    window.addEventListener("scroll", () => {
+      const header = document.getElementById("site-header");
+      if (window.scrollY > 40) {
+        header.classList.add("shadow-sm", "bg-[#FFFFFF]/95");
+      } else {
+        header.classList.remove("shadow-sm", "bg-[#FFFFFF]/95");
+      }
+    }, { passive: true });
+
+    // Initial render & observe
+    renderProjects("all");
+    observeScrollElements();
+  </script>
+
+
+</body></html>
